@@ -181,26 +181,59 @@ class CarImageZip(models.Model):
     zip_file = models.FileField(upload_to="car_zips/" , null=True)
 
     def extract_images(self):
-        """Extract images from the uploaded ZIP file."""
-        if self.zip_file:
-            zip_path = self.zip_file.path
+        """Extract all supported images from uploaded ZIP file."""
 
-            if not os.path.exists(zip_path):
-                print(f"ZIP file does NOT exist: {zip_path}")
-                return
+        if not self.zip_file:
+            return
 
-            with zipfile.ZipFile(zip_path, "r") as zip_ref:
-                for filename in zip_ref.namelist():
-                    if filename.endswith((".jpg", ".jpeg", ".png")):
-                        img_data = zip_ref.read(filename)
+        try:
+            with self.zip_file.open('rb') as zip_file:
+                with zipfile.ZipFile(zip_file, 'r') as zip_ref:
+
+                    for file_info in zip_ref.infolist():
+
+                        # Skip directories
+                        if file_info.is_dir():
+                            continue
+
+                        filename = file_info.filename
+
+                        # Support uppercase and lowercase extensions
+                        extension = os.path.splitext(filename)[1].lower()
+
+                        if extension not in ['.jpg', '.jpeg', '.png', '.webp']:
+                            continue
+
+                        # Avoid nested folder paths
+                        image_name = os.path.basename(
+                            filename.replace('\\', '/')
+                        )
+
+                        if not image_name:
+                            continue
+
+                        image_data = zip_ref.read(file_info)
+
                         new_image = CarImage(car=self.car)
-                        new_image.image.save(filename, ContentFile(img_data))
-                        new_image.save()
+
+                        new_image.image.save(
+                            image_name,
+                            ContentFile(image_data),
+                            save=True
+                        )
+
+            print(f"Images extracted successfully for {self.car}")
+
+        except zipfile.BadZipFile:
+            print("ERROR: Invalid or corrupted ZIP file.")
+
+        except Exception as e:
+            print(f"ERROR extracting images: {e}")
+            raise
 
 @receiver(post_save, sender=CarImageZip)
 def extract_images_after_save(sender, instance, created, **kwargs):
-    """Extract images only after the ZIP file is fully saved."""
-    if created:  # Only on first save, to prevent loops
+    if created:
         instance.extract_images()
 
 

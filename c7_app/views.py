@@ -310,10 +310,16 @@ def car_details(request, car_slug):
         slug=car_slug
     )
 
+    car_images = car.images.exclude(
+        image=''
+    ).exclude(
+        image__isnull=True
+    )
+
     context = {
         'car': car,
         'description_lines': car.description.splitlines(),
-        'car_images': car.images.all(),
+        'car_images': car_images,
         'technical_features': car.technical_features.all(),
         'driver_assistance_and_safty': car.driver_assistance_and_safty.all(),
         'comfort_and_convenience': car.comfort_and_convenience.all(),

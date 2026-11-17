@@ -1,464 +1,1125 @@
+
 {% extends 'base.html' %}
 {% load static %}
 {% load i18n %}
 
 {% block meta %}
-        <title>{{ car.brand_name }} {{ car.model }} {{ car.model_year }} {% trans "for Sale | C7 Motors" %}</title>
-        <meta name="description" content="{% trans 'Buy a used' %} {{ car.brand_name }} {{ car.model }} {{ car.model_year }} {% trans 'in excellent condition. Low mileage, affordable price, and great financing options available. Contact us today!' %}" />
-        <meta name="keywords" content="{{ car.brand_name }} {{ car.model }} {{ car.model_year }} {% trans 'for sale, buy used' %} {{ car.brand_name }} {{ car.model }}{% trans ', best price' %} {{ car.brand_name }} {{ car.model }}{% trans ', low mileage' %} {{ car.model }}" />
 
-        <!-- Template Stylesheet -->
-        <link rel="stylesheet" href="{% static 'css/owl.carousel.min.css'%}">
-        <link rel="stylesheet" href="{% static 'css/owl.theme.default.min.css'%}">
+<title>
+    {{ car.brand_name }} {{ car.model }} {{ car.model_year }}
+    {% trans "for Sale | C7 Motors" %}
+</title>
 
-        <!-- Styling -->
-        <style>
-            .navbar{
+<meta name="description"
+      content="{% trans 'Buy a used' %} {{ car.brand_name }} {{ car.model }} {{ car.model_year }} {% trans 'in excellent condition. Low mileage, affordable price, and great financing options available. Contact us today!' %}">
 
-                background:#000 !important;
+<meta name="keywords"
+      content="{{ car.brand_name }} {{ car.model }} {{ car.model_year }} {% trans 'for sale, buy used' %}">
 
-                top:0 !important;
-            }
+<meta name="robots" content="index, follow">
 
-            /* SPACING UNDER NAVBAR */
+<style>
+    /* Car Details Navbar */
+    .nav-bar {
+        background: #050505 !important;
+    }
 
-            .desktop-view{
-                padding-top: 150px !important;
-            }
-            
-            .more-text {
-                display: none;
-            }
-            
-            .more-text.show {
-                display: inline;
-            }
-            
-            /* descrption styling */
-            .desc-section { 
-                padding-left: 0%;
-                padding-right: 0%;
-                padding-top: 0%;
-                padding-bottom: 7em;
-            }
+    .nav-bar .navbar {
+        position: relative !important;
+        top: 0 !important;
+        background: #050505 !important;
+    }
 
-            .description:has(.more-text.show) {
-                -webkit-line-clamp: unset;
-                max-height: none;
-                overflow: visible;
-            }
+    .navbar-logo img {
+        max-height: 78px;
+        width: auto;
+    }
+</style>
 
-
-            .work .img {
-                width: 100%;
-                height: auto;
-                position: relative;
-                z-index: 0;
-                border-radius: 10px;
-                overflow: hidden;
-                -webkit-box-shadow: 0px 20px 35px -30px rgba(0, 0, 0, 0.26);
-                -moz-box-shadow: 0px 20px 35px -30px rgba(0, 0, 0, 0.26);
-                box-shadow: 0px 20px 35px -30px rgba(0, 0, 0, 0.26);
-            }   
-
-            .carousel-prev,
-            .carousel-next {
-                background: rgba(0, 0, 0, 0.6);
-                color: white;
-                border: none;
-                border-radius: 50%;
-                width: 30px;
-                height: 30px;
-                display: flex;
-                align-items: center;
-                justify-content: center;
-                font-size: 26px;
-                cursor: pointer;
-                position: absolute;
-                top: 50%;
-                transform: translateY(-50%);
-                z-index: 10;
-                pointer-events: auto;
-                transition: background 0.3s;
-            }
-
-            .carousel-prev:hover,
-            .carousel-next:hover {
-                background: rgba(0, 0, 0, 0.9);
-            }
-
-            .carousel-prev {
-                left: 20px;
-            }
-
-            .carousel-next {
-                right: 20px;
-            }
-
-            .preformatted-text {
-                white-space: pre-wrap;
-            }
-
-            .description {
-                display: -webkit-box;
-                -webkit-line-clamp: 3;   
-                -webkit-box-orient: vertical;
-                overflow: hidden;
-                text-overflow: ellipsis;
-                max-height: 4.5em;
-            }
-
-            .description.expanded {
-                -webkit-line-clamp: unset;
-                max-height: none;
-            }
-
-            .read-more-button{
-                position: relative;
-                left: 150px;
-                color: #e30a23;
-
-            }
-
-            .mobile-card .price-badge{
-                position:absolute; left:12px; bottom:12px; z-index:3;
-                background:#fff; border-radius:8px; padding:6px 10px; font-weight:700;
-            }
-            .mobile-card .carousel-indicators [data-bs-target] {
-                width: 8px;
-                height: 8px;
-                border-radius: 50%;
-                background-color: #999;
-            }
-            .mobile-card .carousel-indicators .active {
-                background-color: #e30a23;
-            }
-
-            @media(max-width:991px){
-                .card-body{
-                    margin-bottom: 15px;
-                };
-                .mobile-card{
-                    top: 115px !important;
-                }
-            }
-
-        </style>
 {% endblock %}
+
+
 {% block content %}
-        <!-- Mobile Car Images Slider and Details Start -->
-        <div class="card shadow d-block d-md-none mobile-card" 
-            style="border-radius:7px; overflow:hidden; position:relative; margin:3px; margin-bottom:100px;" data-bs-touch="true">
-                <!-- كـاروسيل الصور -->
-                <div id="carCarousel{{ car.id }}" class="carousel slide" data-bs-ride="carousel" data-bs-touch="true" style="height: 350px;">
-                    <div class="carousel-inner">
-                        {% for image in car_images %}
-                        <div class="carousel-item {% if forloop.first %}active{% endif %}">
-                            <img src="{{ image.image.url }}" class="d-block w-100" 
-                                alt="{{ car.brand_name }} {{ car.model }}" 
-                                style="height:300px; object-fit:cover;">
-                        </div>
-                        {% empty %}
-                        <div class="carousel-item active">
-                            <img src="{% static 'img/placeholder.webp' %}" class="d-block w-100" 
-                                alt="No image" 
-                                style="height:200px; object-fit:cover;">
-                        </div>
-                        {% endfor %}
-                    </div>
 
-                    <!-- أزرار التنقل -->
-                    <button class="carousel-control-prev" type="button" data-bs-target="#carCarousel{{ car.id }}" data-bs-slide="prev" style="color: black;">
-                        <span class="carousel-control-prev-icon" aria-hidden="true"></span>
-                        <span class="visually-hidden">{% trans "Previous" %}</span>
-                    </button>
-                    <button class="carousel-control-next" type="button" data-bs-target="#carCarousel{{ car.id }}" data-bs-slide="next">
-                        <span class="carousel-control-next-icon" aria-hidden="true"></span>
-                        <span class="visually-hidden">{% trans "Next" %}</span>
-                    </button>
-                <!-- السعر فوق الصور -->
-                <div class="price-badge" 
-                    style="color:#e30a23; position:absolute; left:12px; bottom:40px; 
-                            background:#fff; padding:6px 12px; border-radius:10px; 
-                            font-weight:bold; z-index:2;">
-                    {% trans "AED" %} {{ car.cash_price }}
-                </div>
-            </div>
+<div class="car-detail-page">
 
-            <!-- تفاصيل تحت الصور -->
-            <div class="card-body">
-                <h5 class="card-title fw-bold mb-1 text-uppercase">{{ car.brand_name }} {{ car.model }}</h5>
-                <p class="text-muted mb-2">{{ car.model_year }}</p>
-                <ul class="list-inline small mb-3">
-                    <li class="list-inline-item"><i class="bi bi-speedometer2"></i> {{ car.mileage }} {% trans "km" %}</li>
-                    <li class="list-inline-item"><i class="bi bi-gear"></i> {{ car.transmission }}</li>
-                    <li class="list-inline-item"><i class="bi bi-globe2"></i> {{ car.specification }}</li>
-                </ul>
-                <div class="row g-0 border-bottom border-top"></div>
-                <div>
-                    <h5 class="card-title fw-bold mb-3 text-uppercase mt-4">{% trans "Car Overview" %}</h5>
-                    <div class="col-6" style="text-align: start;">
-                        <ul class="list-unstyled mb-0" style="color: rgb(59, 56, 56);">
-                            <li class="mb-3 bold" style="white-space: nowrap;"><strong class="mx-3">{% trans "Exterior" %}</strong> {{ car.exterior_color }}</li>
-                            <li class="mb-3 bold" style="white-space: nowrap;"><strong class="mx-3">{% trans "Interior" %}</strong> {{ car.interior_color }}</li>
-                            <li class="mb-3 bold" style="white-space: nowrap;"><strong class="mx-3">{% trans "Horsepower" %}</strong> {{ car.horsepower }}{% trans "HP" %}</li>
-                            <li class="mb-3 bold" style="white-space: nowrap;"><strong class="mx-3">{% trans "Spec" %}</strong> {{ car.specification }}</li>
-                            <li class="mb-3 bold" style="white-space: nowrap;"><strong class="mx-3">{% trans "Seats" %}</strong> {{ car.seating_capacity }}</li>
-                            <li class="mb-3 bold" style="white-space: nowrap;"><strong class="mx-3">{% trans "Cylinders" %}</strong> {{ car.cylinders }}</li>
-                            <li class="mb-3 bold" style="white-space: nowrap;"><strong class="mx-3">{% trans "Engine" %}</strong> {{ car.engine_capacity }}{% trans "cc" %}</li>
-                            <li class="mb-3 bold" style="white-space: nowrap;"><strong class="mx-3">{% trans "Installment" %}</strong> {{ car.monthly_installments_price }} {% trans "AED" %}</li>
-                        </ul>
-                    </div>
-                </div>
+    <!-- ==========================================
+         BREADCRUMB
+    =========================================== -->
 
-                <a href="https://wa.me/971502564677"
-                class="btn w-100 fw-semibold mt-3" style="background:#e30a23; color:#fff; border-radius:10px;">
-                {% trans "Chat on WhatsApp" %}</a>
+    <section class="car-breadcrumb">
 
-                <a href="{% url 'c7_motors:financing_with_car' car_slug=car.slug %}"
-                class="btn w-100 fw-semibold mt-3" style="color: #e20a23;border-color: #e30a23; border-radius:10px;">
-                {% trans "Calculate Payment" %}</a>
-            </div>
-        </div>
-        <!-- Mobile Car Images Slider and Details End -->
+        <div class="container">
 
+            <div class="car-breadcrumb-inner">
 
-        <!-- Desktop Car Images Slider and Details Start -->
-        <div class="desktop-view d-none d-md-block">
-            <section class="ftco-section pt-5">
-                <div class="container">
-                    <div class="row">
-                        <!-- Images Slider -->
-                        <div class="col-lg-7 col-md-12 order-1 order-lg-1">
-                            <div class="slider-hero position-relative">
-                                <div class="featured-carousel owl-carousel">
-                                    {% for image in car_images %}
-                                    <div class="item">
-                                        <div class="work">
-                                            <img src="{{ image.image.url }}" class="img d-flex align-items-center justify-content-center" style="width:100%; height:400px; object-fit:cover;">
-                                        </div>
-                                    </div>
-                                    {% endfor %}
-                                </div>
-                                <!-- Navigation Arrows -->
-                                <button class="carousel-prev">&lt;</button>
-                                <button class="carousel-next">&gt;</button>
-                            </div>
-                        </div>
-            
-                        <div class="col-lg-5 col-md-12 order-2 order-lg-2 d-flex justify-content-center align-items-center">
-                            <div class="card shadow rounded-4 border-0" style="width: 100%; max-width: 26rem;">
-            
-                            <!-- Header -->
-                            <div class="card-body text-center pb-0">
-                                <h4 class="card-title fw-bold mb-1">{{ car.brand_name }} {{ car.model }}</h4>
-                                <p class="text-muted">{{ car.model_year }}</p>
-                            </div>
-                        
-                            <!-- Info Grid with Divider -->
-                            <div class="row g-0 border-bottom border-top">
-                                <!-- Left Column -->
-                                <div class="col-6 p-3">
-                                <ul class="list-unstyled mb-0">
-                                    <li class="mb-2" style="white-space: nowrap;"><strong>{% trans "Mileage:" %}</strong> {{ car.mileage }} {% trans "Km" %}</li>
-                                    <li class="mb-2" style="white-space: nowrap;"><strong>{% trans "Exterior:" %}</strong> {{ car.exterior_color }}</li>
-                                    <li class="mb-2" style="white-space: nowrap;"><strong>{% trans "Interior:" %}</strong> {{ car.interior_color }}</li>
-                                    <li class="mb-2" style="white-space: nowrap;"><strong>{% trans "Transmission:" %}</strong> {{ car.transmission }}</li>
-                                    <li class="mb-2" style="white-space: nowrap;"><strong>{% trans "Horsepower:" %}</strong> {{ car.horsepower }}{% trans "HP" %}</li>
-                                    <li class="mb-2" style="white-space: nowrap;"><strong>{% trans "Spec:" %}</strong> {{ car.specification }}</li>
-                                </ul>
-                                </div>
-                        
-                                <!-- Divider Column -->
-                                <div class="col-1 d-none d-md-block border-start"></div>
-                        
-                                <!-- Right Column -->
-                                <div class="col-4 p-3 d-flex align-items-start" style="margin-left:-30px;">
-                                    <ul class="list-unstyled mb-0 w-100">
-                                        <li class="mb-2" style="white-space: nowrap;"><strong>{% trans "Seats:" %}</strong> {{ car.seating_capacity }}</li>
-                                        <li class="mb-2" style="white-space: nowrap;"><strong>{% trans "Cylinders:" %}</strong> {{ car.cylinders }}</li>
-                                        <li class="mb-2" style="white-space: nowrap;"><strong>{% trans "Engine:" %}</strong> {{ car.engine_capacity }}{% trans "cc" %}</li>
-                                        <li class="mb-2" style="white-space: nowrap;"><strong>{% trans "Price:" %}</strong>{{ car.cash_price }} {% trans "AED" %}</li>
-                                        <li class="mb-2" style="white-space: nowrap;"><strong>{% trans "Installment:" %}</strong>{{ car.monthly_installments_price }} {% trans "AED" %}</li>
-                                    </ul>
-                                </div>
-                            </div>
-                        
-                            <!-- CTA Button -->
-                            <div class="card-body pt-3">
-                                <a href="https://wa.me/971502564677" class="btn w-100 fw-semibold py-2"
-                                style="background-color: #e30a23; color: white; border-radius: 8px;">
-                                {% trans "Chat on WhatsApp" %}
-                                </a>
-
-                                <a href="{% url 'c7_motors:financing_with_car' car_slug=car.slug %}"
-                                class="btn w-100 fw-semibold mt-3" style="border-radius:10px;color: #e20a23;border-color: #e30a23;">
-                                {% trans "Calculate Payment" %}</a>
-                            </div>
-
-                            </div>
-                        </div>                      
-                        
-                    </div>
-                </div>
-            </section>  
-        </div>
-        <div class="container mt-0" style="margin-bottom: 70px;">
-            <div class="card-body" style="margin-bottom:120px">
-                <h5 class="fw-bold mb-3" style="font-size: 27px;">
-                    {{ car.brand_name }} {{ car.model }} {{ car.model_year }}
-                </h5>
-            
-                <p class="card-text description">
-                    <span>
-                        {{ car.description|truncatechars:200|linebreaksbr }}
-                    </span>
-                    
-                    <span class="more-text">
-                        {{ car.description|slice:"200:"|linebreaksbr }}
-                    </span>
-                </p>
-            
-                <a href="javascript:void(0);"
-                   onclick="toggleReadMore(this)"
-                   class="btn fw-semibold read-more-button"
-                   data-more-text="{% trans 'Read More' %}"
-                   data-less-text="{% trans 'Read Less' %}"
-                   style="width: 200px;">
-                    {% trans "Read More" %}
+                <a href="{% url 'c7_motors:home' %}">
+                    {% trans "Home" %}
                 </a>
+
+                <i class="fas fa-chevron-right"></i>
+
+                <a href="{% url 'c7_motors:inventory' %}">
+                    {% trans "Inventory" %}
+                </a>
+
+                <i class="fas fa-chevron-right"></i>
+
+                <span>
+                    {{ car.brand_name }} {{ car.model }}
+                </span>
+
             </div>
 
-
-            <!-- Drivers Assistance & Safety -->
-            {% if technical_features %}
-            <h5 class="fw-bold mb-3">{% trans "Technical Features" %}</h5>
-            <div class="row">
-                {% for feature in technical_features %}
-                <div class="col-md-6 col-lg-4 mb-2">
-                    <span class="text-success fw-bold">✓</span> {{ feature.name }}
-                </div>
-                {% endfor %}
-            </div>
-            <hr class="my-4">
-            {% endif %}
-            
-            {% if comfort_and_convenience %}
-            <!-- Drivers Assistance & Safety -->
-            <h5 class="fw-bold mb-3">{% trans "Comfort & Convenience" %}</h5>
-            <div class="row">
-                {% for feature in comfort_and_convenience %}
-                <div class="col-md-6 col-lg-4 mb-2">
-                    <span class="text-success fw-bold">✓</span> {{ feature.name }}
-                </div>
-                {% endfor %}
-            </div>
-            <hr class="my-4">
-            {% endif %}
-            
-            {% if exterior %}
-            <!-- Drivers Assistance & Safety -->
-            <h5 class="fw-bold mb-3">{% trans "Exterior" %}</h5>
-            <div class="row">
-                {% for feature in exterior %}
-                <div class="col-md-6 col-lg-4 mb-2">
-                    <span class="text-success fw-bold">✓</span> {{ feature.name }}
-                </div>
-                {% endfor %}
-            </div>
-            <hr class="my-4">
-            {% endif %}
-            
-            {% if driver_assistance_and_safty %}
-            <!-- Drivers Assistance & Safety -->
-            <h5 class="fw-bold mb-3">{% trans "Driver Assistance & Safety" %}</h5>
-            <div class="row">
-                {% for feature in driver_assistance_and_safty %}
-                <div class="col-md-6 col-lg-4 mb-2">
-                    <span class="text-success fw-bold">✓</span> {{ feature.name }}
-                </div>
-                {% endfor %}
-            </div>
-            {% endif %}
-
-            
         </div>
-        <!-- Desktop Car Images Slider and Details End -->
 
-    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
-    <script src="{% static 'js/owl.carousel.min.js' %}"></script>
-    <script>
-        //protect the site by cookie
-        function getCookie(name) {
-            let cookieValue = null;
-            if (document.cookie && document.cookie !== '') {
-                const cookies = document.cookie.split(';');
-                for (let i = 0; i < cookies.length; i++) {
-                    const cookie = cookies[i].trim();
-                    // Does this cookie string begin with the name we want?
-                    if (cookie.substring(0, name.length + 1) === (name + '=')) {
-                        cookieValue = decodeURIComponent(cookie.substring(name.length + 1));
-                        break;
-                    }
-                }
-            }
-            return cookieValue;
+    </section>
+
+
+    <!-- ==========================================
+         MAIN CAR SECTION
+    =========================================== -->
+
+    <section class="car-main-section">
+
+        <div class="container">
+
+            <div class="row g-4 g-xl-5 align-items-start">
+
+                <!-- ==================================
+                     CAR IMAGE GALLERY
+                =================================== -->
+
+                <div class="col-12 col-lg-7">
+
+                    <div class="car-gallery-wrapper">
+
+                        <div
+                            id="carGallery{{ car.id }}"
+                            class="carousel slide car-gallery"
+                            data-bs-ride="false"
+                            data-bs-touch="true"
+                            data-bs-interval="false"
+                        >
+
+                            <!-- Images -->
+
+                            <div class="carousel-inner">
+
+                                {% for image in car_images %}
+
+                                    <div class="carousel-item
+                                        {% if forloop.first %}active{% endif %}">
+
+                                        <img
+                                            src="{{ image.image.url }}"
+                                            class="d-block w-100 car-gallery-image"
+                                            alt="{{ car.brand_name }} {{ car.model }} {{ car.model_year }}"
+                                            {% if forloop.first %}
+                                                fetchpriority="high"
+                                            {% else %}
+                                                loading="lazy"
+                                            {% endif %}
+                                        >
+
+                                    </div>
+
+                                {% empty %}
+
+                                    <div class="carousel-item active">
+
+                                        <img
+                                            src="{% static 'img/placeholder.webp' %}"
+                                            class="d-block w-100 car-gallery-image"
+                                            alt="{% trans 'Car image unavailable' %}"
+                                        >
+
+                                    </div>
+
+                                {% endfor %}
+
+                            </div>
+
+
+                            <!-- Gallery Navigation -->
+
+                            {% if car_images|length > 1 %}
+
+                                <button
+                                    class="carousel-control-prev car-gallery-control"
+                                    type="button"
+                                    data-bs-target="#carGallery{{ car.id }}"
+                                    data-bs-slide="prev"
+                                    aria-label="{% trans 'Previous image' %}"
+                                >
+
+                                    <span class="carousel-control-prev-icon"
+                                          aria-hidden="true">
+                                    </span>
+
+                                </button>
+
+
+                                <button
+                                    class="carousel-control-next car-gallery-control"
+                                    type="button"
+                                    data-bs-target="#carGallery{{ car.id }}"
+                                    data-bs-slide="next"
+                                    aria-label="{% trans 'Next image' %}"
+                                >
+
+                                    <span class="carousel-control-next-icon"
+                                          aria-hidden="true">
+                                    </span>
+
+                                </button>
+
+                            {% endif %}
+
+
+                            <!-- Price Badge -->
+
+                            {% if car.cash_price != None %}
+
+                                <div class="car-gallery-price">
+                                    <strong>
+                                        {% trans "AED" %}
+                                        {{ car.cash_price }}
+                                    </strong>
+
+                                </div>
+
+                            {% endif %}
+
+                        </div>
+
+
+                        <!-- Gallery Information -->
+
+                        <div class="car-gallery-caption">
+
+                            <span>
+                                <i class="fas fa-camera"></i>
+
+                                {{ car_images|length }}
+                                {% trans "Photos" %}
+                            </span>
+
+                            <span>
+                                <i class="fas fa-check-circle"></i>
+
+                                {% trans "Available Vehicle" %}
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- ==================================
+                     CAR SUMMARY CARD
+                =================================== -->
+
+                <div class="col-12 col-lg-5">
+
+                    <div class="car-summary-card">
+
+
+                        <!-- Vehicle Heading -->
+
+                        <div class="car-summary-header">
+
+                            <span class="car-eyebrow">
+                                {% trans "C7 MOTORS COLLECTION" %}
+                            </span>
+
+
+                            <h1 class="car-title">
+
+                                {{ car.brand_name }}
+                                {{ car.model }}
+
+                            </h1>
+
+
+                            {% if car.model_year %}
+
+                                <div class="car-year">
+
+                                    <i class="far fa-calendar-alt"></i>
+
+                                    {{ car.model_year }}
+
+                                </div>
+
+                            {% endif %}
+
+                        </div>
+
+
+                        <!-- ==================================
+                             PRICING
+                        =================================== -->
+
+                        {% if car.cash_price != None or car.monthly_installments_price %}
+
+                            <div class="car-price-section">
+
+                                {% if car.cash_price != None %}
+
+                                    <span class="car-price-label">
+                                        {% trans "Cash Price" %}
+                                    </span>
+
+
+                                    <div class="car-price">
+
+                                        <span>AED</span>
+
+                                        {{ car.cash_price }}
+
+                                    </div>
+
+                                {% endif %}
+
+
+                                {% if car.monthly_installments_price and car.monthly_installments_price != "None" %}
+
+                                    <div class="car-installment">
+
+                                        <i class="fas fa-wallet"></i>
+
+                                        {% trans "Monthly installment:" %}
+
+                                        <strong>
+
+                                            {{ car.monthly_installments_price }}
+
+                                            {% trans "AED" %}
+
+                                        </strong>
+
+                                    </div>
+
+                                {% endif %}
+
+                            </div>
+
+                        {% endif %}
+
+
+                        <!-- ==================================
+                             QUICK VEHICLE INFORMATION
+                        =================================== -->
+
+                        <div class="car-quick-specs">
+
+
+                            {% if car.mileage != None %}
+
+                                <div class="quick-spec-item">
+
+                                    <div class="quick-spec-icon">
+                                        <i class="fas fa-road"></i>
+                                    </div>
+
+                                    <div>
+
+                                        <span>
+                                            {% trans "Mileage" %}
+                                        </span>
+
+                                        <strong>
+                                            {{ car.mileage }}
+                                            {% trans "KM" %}
+                                        </strong>
+
+                                    </div>
+
+                                </div>
+
+                            {% endif %}
+
+
+                            {% if car.transmission %}
+
+                                <div class="quick-spec-item">
+
+                                    <div class="quick-spec-icon">
+                                        <i class="fas fa-cog"></i>
+                                    </div>
+
+                                    <div>
+
+                                        <span>
+                                            {% trans "Transmission" %}
+                                        </span>
+
+                                        <strong>
+                                            {{ car.get_transmission_display }}
+                                        </strong>
+
+                                    </div>
+
+                                </div>
+
+                            {% endif %}
+
+
+                            {% if car.type %}
+
+                                <div class="quick-spec-item">
+
+                                    <div class="quick-spec-icon">
+                                        <i class="fas fa-car-side"></i>
+                                    </div>
+
+                                    <div>
+
+                                        <span>
+                                            {% trans "Vehicle Type" %}
+                                        </span>
+
+                                        <strong>
+                                            {{ car.get_type_display }}
+                                        </strong>
+
+                                    </div>
+
+                                </div>
+
+                            {% endif %}
+
+
+                            {% if car.engine_capacity %}
+
+                                <div class="quick-spec-item">
+
+                                    <div class="quick-spec-icon">
+                                        <i class="fas fa-gas-pump"></i>
+                                    </div>
+
+                                    <div>
+
+                                        <span>
+                                            {% trans "Engine" %}
+                                        </span>
+
+                                        <strong>
+                                            {{ car.engine_capacity }}
+                                            {% trans "CC" %}
+                                        </strong>
+
+                                    </div>
+
+                                </div>
+
+                            {% endif %}
+
+
+                        </div>
+
+
+                        <!-- ==================================
+                             CONTACT BUTTONS
+                        =================================== -->
+
+                        <div class="car-actions">
+
+
+                            <a
+                                href="https://wa.me/971502564677"
+                                class="car-btn car-btn-primary"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                            >
+
+                                <i class="fab fa-whatsapp"></i>
+
+                                {% trans "Chat on WhatsApp" %}
+
+                            </a>
+
+
+                            <a
+                                href="{% url 'c7_motors:financing_with_car' car_slug=car.slug %}"
+                                class="car-btn car-btn-outline"
+                            >
+
+                                <i class="fas fa-calculator"></i>
+
+                                {% trans "Calculate Payment" %}
+
+                            </a>
+
+
+                        </div>
+
+
+                        <div class="car-secure-note">
+
+                            <i class="fas fa-shield-alt"></i>
+
+                            {% trans "Contact our team for more information about this vehicle." %}
+
+                        </div>
+
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- ==========================================
+         VEHICLE CONTENT
+    =========================================== -->
+
+    <section class="car-content-section">
+
+        <div class="container">
+
+
+            <!-- ==================================
+                 DESCRIPTION
+            =================================== -->
+
+
+            {% if car.description %}
+
+            <div class="car-content-card">
+
+                <div class="car-section-heading">
+                    <div>
+                        <span class="car-eyebrow">
+                            {% trans "ABOUT THIS VEHICLE" %}
+                        </span>
+
+                        <h2>{% trans "Vehicle Overview" %}</h2>
+                    </div>
+                </div>
+
+                <div class="car-description">
+
+                    <p class="description" id="carDescription">
+                        {{ car.description|linebreaksbr }}
+                    </p>
+
+                    <button
+                        type="button"
+                        class="read-more-button"
+                        id="readMoreButton"
+                        onclick="toggleReadMore(this)"
+                        data-more-text="{% trans 'Read More' %}"
+                        data-less-text="{% trans 'Read Less' %}"
+                        aria-expanded="false"
+                        hidden
+                    >
+                        {% trans "Read More" %}
+                        <i class="fas fa-arrow-down"></i>
+                    </button>
+
+                </div>
+
+            </div>
+
+            {% endif %}
+
+
+
+
+            <!-- ==================================
+                 COMPLETE SPECIFICATIONS
+            =================================== -->
+
+            <div class="car-content-card">
+
+
+                <div class="car-section-heading">
+
+                    <div>
+
+                        <span class="car-eyebrow">
+                            {% trans "VEHICLE INFORMATION" %}
+                        </span>
+
+                        <h2>
+                            {% trans "Vehicle Specifications" %}
+                        </h2>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- BASIC INFORMATION -->
+
+                <div class="spec-group">
+
+                    <h3 class="spec-group-title">
+
+                        <i class="fas fa-car-side"></i>
+
+                        {% trans "Basic Information" %}
+
+                    </h3>
+
+
+                    <div class="car-specifications-grid">
+
+
+                        {% if car.brand_name %}
+
+                            <div class="car-specification">
+
+                                <span>{% trans "Brand" %}</span>
+
+                                <strong>{{ car.brand_name }}</strong>
+
+                            </div>
+
+                        {% endif %}
+
+
+                        {% if car.model %}
+
+                            <div class="car-specification">
+
+                                <span>{% trans "Model" %}</span>
+
+                                <strong>{{ car.model }}</strong>
+
+                            </div>
+
+                        {% endif %}
+
+
+                        {% if car.model_year %}
+
+                            <div class="car-specification">
+
+                                <span>{% trans "Model Year" %}</span>
+
+                                <strong>{{ car.model_year }}</strong>
+
+                            </div>
+
+                        {% endif %}
+
+
+                        {% if car.type %}
+
+                            <div class="car-specification">
+
+                                <span>{% trans "Vehicle Type" %}</span>
+
+                                <strong>{{ car.get_type_display }}</strong>
+
+                            </div>
+
+                        {% endif %}
+
+
+                        {% if car.specification %}
+
+                            <div class="car-specification">
+
+                                <span>{% trans "Regional Specification" %}</span>
+
+                                <strong>{{ car.specification }}</strong>
+
+                            </div>
+
+                        {% endif %}
+
+
+                        {% if car.mileage != None %}
+
+                            <div class="car-specification">
+
+                                <span>{% trans "Mileage" %}</span>
+
+                                <strong>
+                                    {{ car.mileage }}
+                                    {% trans "KM" %}
+                                </strong>
+
+                            </div>
+
+                        {% endif %}
+
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- ENGINE & PERFORMANCE -->
+
+                <div class="spec-group">
+
+                    <h3 class="spec-group-title">
+
+                        <i class="fas fa-tachometer-alt"></i>
+
+                        {% trans "Engine & Performance" %}
+
+                    </h3>
+
+
+                    <div class="car-specifications-grid">
+
+
+                        {% if car.transmission %}
+
+                            <div class="car-specification">
+
+                                <span>{% trans "Transmission" %}</span>
+
+                                <strong>
+                                    {{ car.get_transmission_display }}
+                                </strong>
+
+                            </div>
+
+                        {% endif %}
+
+
+                        {% if car.horsepower %}
+
+                            <div class="car-specification">
+
+                                <span>{% trans "Horsepower" %}</span>
+
+                                <strong>
+                                    {{ car.horsepower }}
+                                    {% trans "HP" %}
+                                </strong>
+
+                            </div>
+
+                        {% endif %}
+
+
+                        {% if car.engine_capacity %}
+
+                            <div class="car-specification">
+
+                                <span>{% trans "Engine Capacity" %}</span>
+
+                                <strong>
+                                    {{ car.engine_capacity }}
+                                    {% trans "CC" %}
+                                </strong>
+
+                            </div>
+
+                        {% endif %}
+
+
+                        {% if car.cylinders != None %}
+
+                            <div class="car-specification">
+
+                                <span>{% trans "Cylinders" %}</span>
+
+                                <strong>
+                                    {{ car.cylinders }}
+                                </strong>
+
+                            </div>
+
+                        {% endif %}
+
+
+                        {% if car.seating_capacity != None %}
+
+                            <div class="car-specification">
+
+                                <span>{% trans "Seating Capacity" %}</span>
+
+                                <strong>
+                                    {{ car.seating_capacity }}
+                                    {% trans "Seats" %}
+                                </strong>
+
+                            </div>
+
+                        {% endif %}
+
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- EXTERIOR & INTERIOR -->
+
+                {% if car.exterior_color or car.interior_color %}
+
+                    <div class="spec-group">
+
+                        <h3 class="spec-group-title">
+
+                            <i class="fas fa-palette"></i>
+
+                            {% trans "Exterior & Interior" %}
+
+                        </h3>
+
+
+                        <div class="car-specifications-grid">
+
+
+                            {% if car.exterior_color %}
+
+                                <div class="car-specification">
+
+                                    <span>
+                                        {% trans "Exterior Color" %}
+                                    </span>
+
+                                    <strong>
+                                        {{ car.exterior_color }}
+                                    </strong>
+
+                                </div>
+
+                            {% endif %}
+
+
+                            {% if car.interior_color %}
+
+                                <div class="car-specification">
+
+                                    <span>
+                                        {% trans "Interior Color" %}
+                                    </span>
+
+                                    <strong>
+                                        {{ car.interior_color }}
+                                    </strong>
+
+                                </div>
+
+                            {% endif %}
+
+
+                        </div>
+
+                    </div>
+
+                {% endif %}
+            </div>
+
+
+
+            <!-- ==================================
+                 TECHNICAL FEATURES
+            =================================== -->
+
+            {% if technical_features %}
+
+                <div class="car-content-card">
+
+                    <div class="car-section-heading">
+
+                        <div>
+
+                            <span class="car-eyebrow">
+                                {% trans "PERFORMANCE & TECHNOLOGY" %}
+                            </span>
+
+                            <h2>
+                                {% trans "Technical Features" %}
+                            </h2>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="car-features-grid">
+
+                        {% for feature in technical_features %}
+
+                            <div class="car-feature-item">
+
+                                <i class="fas fa-check-circle"></i>
+
+                                <span>
+                                    {{ feature.name }}
+                                </span>
+
+                            </div>
+
+                        {% endfor %}
+
+                    </div>
+
+                </div>
+
+            {% endif %}
+
+
+
+            <!-- ==================================
+                 COMFORT & CONVENIENCE
+            =================================== -->
+
+            {% if comfort_and_convenience %}
+
+                <div class="car-content-card">
+
+                    <div class="car-section-heading">
+
+                        <div>
+
+                            <span class="car-eyebrow">
+                                {% trans "INTERIOR EXPERIENCE" %}
+                            </span>
+
+                            <h2>
+                                {% trans "Comfort & Convenience" %}
+                            </h2>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="car-features-grid">
+
+                        {% for feature in comfort_and_convenience %}
+
+                            <div class="car-feature-item">
+
+                                <i class="fas fa-check-circle"></i>
+
+                                <span>
+                                    {{ feature.name }}
+                                </span>
+
+                            </div>
+
+                        {% endfor %}
+
+                    </div>
+
+                </div>
+
+            {% endif %}
+
+
+
+            <!-- ==================================
+                 EXTERIOR FEATURES
+            =================================== -->
+
+            {% if exterior %}
+
+                <div class="car-content-card">
+
+                    <div class="car-section-heading">
+
+                        <div>
+
+                            <span class="car-eyebrow">
+                                {% trans "EXTERIOR DESIGN" %}
+                            </span>
+
+                            <h2>
+                                {% trans "Exterior Features" %}
+                            </h2>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="car-features-grid">
+
+                        {% for feature in exterior %}
+
+                            <div class="car-feature-item">
+
+                                <i class="fas fa-check-circle"></i>
+
+                                <span>
+                                    {{ feature.name }}
+                                </span>
+
+                            </div>
+
+                        {% endfor %}
+
+                    </div>
+
+                </div>
+
+            {% endif %}
+
+
+
+            <!-- ==================================
+                 DRIVER ASSISTANCE & SAFETY
+            =================================== -->
+
+            {% if driver_assistance_and_safty %}
+
+                <div class="car-content-card">
+
+                    <div class="car-section-heading">
+
+                        <div>
+
+                            <span class="car-eyebrow">
+                                {% trans "SAFETY SYSTEMS" %}
+                            </span>
+
+                            <h2>
+                                {% trans "Driver Assistance & Safety" %}
+                            </h2>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="car-features-grid">
+
+                        {% for feature in driver_assistance_and_safty %}
+
+                            <div class="car-feature-item">
+
+                                <i class="fas fa-check-circle"></i>
+
+                                <span>
+                                    {{ feature.name }}
+                                </span>
+
+                            </div>
+
+                        {% endfor %}
+
+                    </div>
+
+                </div>
+
+            {% endif %}
+
+
+        </div>
+
+    </section>
+
+
+
+    <!-- ==========================================
+         FINAL CONTACT SECTION
+    =========================================== -->
+
+    <section class="car-bottom-cta">
+
+        <div class="container">
+
+            <div class="car-bottom-cta-inner">
+
+
+                <div>
+
+                    <span class="car-eyebrow">
+                        {% trans "C7 MOTORS" %}
+                    </span>
+
+
+                    <h2>
+                        {% trans "Interested in this vehicle?" %}
+                    </h2>
+
+
+                    <p>
+                        {% trans "Get in touch with our team and let us help you find your next car." %}
+                    </p>
+
+                </div>
+
+
+                <a
+                    href="https://wa.me/971502564677"
+                    class="car-btn car-btn-primary"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                >
+
+                    <i class="fab fa-whatsapp"></i>
+
+                    {% trans "Contact Us Now" %}
+
+                </a>
+
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+</div>
+
+
+
+<!-- ==========================================
+     PAGE JAVASCRIPT
+=========================================== -->
+
+<script>
+
+    /* =====================================
+       READ MORE / READ LESS
+    ====================================== */
+
+    function toggleReadMore(button) {
+
+        const description = document.getElementById('carDescription');
+
+        if (!description) {
+            return;
         }
-        const csrftoken = getCookie('csrftoken');
 
-        document.querySelectorAll('.carousel').forEach(function (carousel) {
-        let startX = 0;
-        let endX = 0;
+        const isExpanded = description.classList.toggle('expanded');
 
-        carousel.addEventListener('touchstart', function (e) {
-            startX = e.touches[0].clientX;
-        });
+        button.setAttribute('aria-expanded', isExpanded);
 
-        carousel.addEventListener('touchmove', function (e) {
-            endX = e.touches[0].clientX;
-        });
+        if (isExpanded) {
 
-        carousel.addEventListener('touchend', function () {
-            let diffX = startX - endX;
-            if (Math.abs(diffX) > 50) { 
-            if (diffX > 0) {
-                bootstrap.Carousel.getInstance(carousel).next();
-            } else {
-                bootstrap.Carousel.getInstance(carousel).prev();
-            }
-            }
-        });
-        });
+            button.innerHTML =
+                button.dataset.lessText +
+                ' <i class="fas fa-arrow-up"></i>';
 
-        (function ($) {
-            "use strict";
-        
-            var owl = $('.featured-carousel');
-        
-            // Initialize Owl Carousel
-            owl.owlCarousel({
-                animateOut: 'fadeOut',
-                center: false,
-                items: 1,
-                loop: true,
-                stagePadding: 0,
-                margin: 0,
-                smartSpeed: 1500,
-                autoplay: false,
-                dots: false,
-                nav: false
-            });
-        
-            // Add event listeners to the custom navigation buttons
-            $('.carousel-prev').click(function () {
-                owl.trigger('prev.owl.carousel');
-            });
-        
-            $('.carousel-next').click(function () {
-                owl.trigger('next.owl.carousel');
-            });
-        })(jQuery);
+        } else {
 
-    </script>
-    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+            button.innerHTML =
+                button.dataset.moreText +
+                ' <i class="fas fa-arrow-down"></i>';
+
+        }
+
+    }
+
+
+</script>
+
 {% endblock %}
