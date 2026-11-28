@@ -1104,239 +1104,387 @@ input[type="number"] {
 
 }
 
-/* ===================================================
-   C7 ARTICLES PREMIUM
-=================================================== */
+/* =========================================================
+   C7 MOTORS — EDITORIAL ARTICLE GALLERY
+   Distinctive featured + supporting card composition.
+   Scoped exclusively to the Articles section.
+========================================================= */
 
-.c7-articles-section {
+.c7-editorial-section {
     position: relative;
-    padding: 140px 0;
-    background: linear-gradient(
-        to bottom,
-        #ffffff,
-        #f8f8f8
-    );
+    isolation: isolate;
     overflow: hidden;
+    padding: clamp(68px, 7vw, 100px) 24px;
+    background:
+        radial-gradient(ellipse at 50% 0%, rgba(255,255,255,.98), transparent 64%),
+        #f5f6f7;
+    border-top: 1px solid #eceef0;
 }
 
-/* TITLE */
-
-.c7-articles-head {
-    max-width: 850px;
-    margin: 0 auto 70px;
+.c7-editorial-container {
+    width: min(100%, 1440px);
+    margin: 0 auto;
 }
 
-.c7-articles-title {
-    font-size: 58px;
-    font-weight: 900;
-    color: #111;
-    line-height: 1;
-    letter-spacing: -2px;
-    margin-bottom: 28px;
+.c7-editorial-heading {
+    max-width: 760px;
+    margin: 0 auto 44px;
+    text-align: center;
 }
 
-.c7-articles-title::after {
-    content: '';
-    width: 80px;
-    height: 4px;
-    background: #e30a23;
-    display: block;
-    margin: 28px auto 0;
-    border-radius: 999px;
+.c7-editorial-eyebrow {
+    display: inline-block;
+    margin-bottom: 12px;
+    color: #858c95;
+    font-size: .72rem;
+    font-weight: 800;
+    letter-spacing: .19em;
+    line-height: 1.5;
 }
 
-.c7-articles-desc {
-    font-size: 19px;
-    line-height: 2;
-    color: #6d6d6d;
+.c7-editorial-title {
+    margin: 0;
+    color: #171a1f;
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 800;
+    letter-spacing: -.055em;
+    line-height: 1.12;
 }
 
-/* CARD */
+.c7-editorial-title span {
+    color: #c8102e;
+}
 
-.c7-article-card {
-    height: 100%;
-    background: #fff;
-    border-radius: 34px;
+.c7-editorial-description {
+    max-width: 720px;
+    margin: 14px auto 0;
+    color: #737b85;
+    font-size: 1rem;
+    line-height: 1.75;
+}
+
+/* Featured article on the left; supporting articles on the right */
+
+.c7-editorial-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.12fr) minmax(0, .88fr);
+    grid-auto-rows: minmax(220px, auto);
+    gap: 20px;
+    align-items: stretch;
+}
+
+.c7-editorial-card {
+    display: flex;
+    min-width: 0;
+    min-height: 0;
     overflow: hidden;
-    border: 1px solid rgba(0,0,0,.05);
-    transition: .45s ease;
-    box-shadow: 0 10px 35px rgba(0,0,0,.05);
+    flex-direction: column;
+    background: rgba(255,255,255,.96);
+    border: 1px solid #e9ebee;
+    border-radius: 26px;
+    box-shadow: 0 9px 28px rgba(20, 28, 38, .045);
+    transition: transform .3s ease, box-shadow .3s ease, border-color .3s ease;
 }
 
-.c7-article-card:hover {
-    transform: translateY(-10px);
-    box-shadow: 0 25px 60px rgba(0,0,0,.12);
+.c7-editorial-card:hover {
+    transform: translateY(-5px);
+    border-color: rgba(200,16,46,.16);
+    box-shadow: 0 18px 38px rgba(20, 28, 38, .09);
 }
 
-/* IMAGE */
+/* Main featured card */
 
-.c7-article-image {
+.c7-editorial-card:first-child {
+    grid-row: span 2;
+}
+
+.c7-editorial-card:first-child .c7-editorial-image {
+    height: 300px;
+}
+
+.c7-editorial-card:first-child .c7-editorial-content {
+    padding: 25px 27px 27px;
+}
+
+.c7-editorial-card:first-child .c7-editorial-card-title {
+    font-size: clamp(1.35rem, 2vw, 1.75rem);
+}
+
+/* Image and badge */
+
+.c7-editorial-image {
     position: relative;
-    height: 280px;
+    flex: 0 0 auto;
+    height: 180px;
     overflow: hidden;
+    background: #eceef0;
 }
 
-.c7-article-image::after {
-    content: '';
+.c7-editorial-image::after {
     position: absolute;
     inset: 0;
-    background: linear-gradient(
-        to top,
-        rgba(0,0,0,.28),
-        transparent 45%
-    );
+    content: "";
+    pointer-events: none;
+    background: linear-gradient(to top, rgba(10,15,22,.20), transparent 48%);
 }
 
-.c7-article-image img {
+.c7-editorial-image img {
+    display: block;
     width: 100%;
     height: 100%;
     object-fit: cover;
-    transition: .7s ease;
+    transition: transform .6s ease;
 }
 
-.c7-article-card:hover img {
-    transform: scale(1.08);
+.c7-editorial-card:hover .c7-editorial-image img {
+    transform: scale(1.045);
 }
 
-/* BADGE */
-
-.c7-article-badge {
+.c7-editorial-badge {
     position: absolute;
-    top: 20px;
-    left: 20px;
-    z-index: 5;
-    background: rgba(255,255,255,.92);
-    backdrop-filter: blur(10px);
-    border: 1px solid rgba(255,255,255,.5);
-    color: #e30a23;
-    padding: 10px 18px;
-    border-radius: 999px;
-    font-size: 13px;
-    font-weight: 800;
-    letter-spacing: .5px;
-}
-
-/* CONTENT */
-
-.c7-article-content {
-    padding: 32px;
-}
-
-/* TITLE */
-
-.c7-article-title {
-    font-size: 25px;
-    font-weight: 900;
-    line-height: 1.2;
-    color: #111;
-    margin-bottom: 20px;
-}
-
-/* TEXT */
-
-.c7-article-text {
-    color: #707070;
-    font-size: 17px;
-    line-height: 1.9;
-    margin-bottom: 26px;
-}
-/* BUTTON */
-
-.c7-read-btn {
-    width: 100%;
-    height: 58px;
-    border: none;
-    border-radius: 18px;
-
-    background: linear-gradient(
-        135deg,
-        #ff1737,
-        #b40019
-    );
-
-    color: #fff;
-    font-size: 16px;
-    font-weight: 800;
-    transition: .35s ease;
-
-    box-shadow: 0 15px 35px rgba(227,10,35,.22);
-}
-
-.c7-read-btn:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 20px 50px rgba(227,10,35,.3);
-}
-
-/* MORE ARTICLES BUTTON */
-
-.c7-articles-btn {
+    z-index: 1;
+    top: 15px;
+    left: 15px;
     display: inline-flex;
     align-items: center;
-    justify-content: center;
-    padding: 18px 44px;
+    gap: 8px;
+    padding: 8px 13px;
+    color: #252a31;
+    background: rgba(255,255,255,.94);
+    border: 1px solid rgba(255,255,255,.75);
     border-radius: 999px;
-    text-decoration: none;
-
-    background: linear-gradient(
-        135deg,
-        #ff1737,
-        #b40019
-    );
-
-    color: #fff;
-    font-size: 17px;
-    font-weight: 800;
-    transition: .35s ease;
-
-    box-shadow: 0 20px 45px rgba(227,10,35,.22);
+    font-size: 12px;
+    font-weight: 750;
+    backdrop-filter: blur(10px);
 }
 
-.c7-articles-btn:hover {
-    transform: translateY(-5px);
-    color: #fff;
+.c7-editorial-badge i {
+    color: #e30a23;
+    font-size: 12px;
 }
 
-/* READ MORE */
+/* Card content */
 
-.more-text {
+.c7-editorial-content {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 18px 20px 20px;
+}
+
+.c7-editorial-meta {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 9px;
+    color: #858c95;
+    font-size: 12px;
+    font-weight: 650;
+    letter-spacing: .025em;
+}
+
+.c7-editorial-meta-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #e30a23;
+    box-shadow: 0 0 0 4px rgba(227,10,35,.08);
+}
+
+.c7-editorial-card-title {
+    margin: 0 0 9px;
+    color: #171a1f;
+    font-size: 1.15rem;
+    font-weight: 780;
+    line-height: 1.3;
+    letter-spacing: -.025em;
+}
+
+.c7-editorial-card-text {
+    display: block;
+    margin: 0 0 15px;
+    color: #707985;
+    font-size: .9rem;
+    line-height: 1.65;
+}
+
+.c7-editorial-card-text .more-text {
     display: none;
 }
 
-.more-text.show {
+.c7-editorial-card-text .more-text.show {
     display: inline;
 }
 
-/* MOBILE */
-
-@media(max-width:768px) {
-
-    .c7-articles-section {
-        padding: 100px 0;
-    }
-
-    .c7-articles-title {
-        font-size: 58px;
-        letter-spacing: -2px;
-    }
-
-    .c7-articles-desc {
-        font-size: 16px;
-        line-height: 1.8;
-    }
-
-    .c7-article-image {
-        height: 240px;
-    }
-
-    .c7-article-title {
-        font-size: 24px;
-    }
-
-    .c7-article-text {
-        font-size: 15px;
-    }
-
+.c7-editorial-read-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: auto;
+    padding: 8px 0 2px;
+    color: #d20d2b;
+    background: transparent;
+    border: 0;
+    font-size: 14px;
+    font-weight: 750;
+    cursor: pointer;
+    transition: gap .25s ease, color .25s ease;
 }
+
+.c7-editorial-read-btn:hover {
+    gap: 15px;
+    color: #a9001d;
+}
+
+.c7-editorial-read-btn i {
+    font-size: 12px;
+}
+
+/* View all */
+
+.c7-editorial-footer {
+    display: flex;
+    justify-content: center;
+    margin-top: 32px;
+}
+
+.c7-editorial-all-btn {
+    display: inline-flex;
+    min-width: 220px;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    padding: 14px 25px;
+    color: #20242a;
+    background: rgba(255,255,255,.8);
+    border: 1px solid #e30a23;
+    border-radius: 999px;
+    font-size: 14px;
+    font-weight: 750;
+    text-decoration: none;
+    transition: color .25s ease, background .25s ease, transform .25s ease, box-shadow .25s ease;
+}
+
+.c7-editorial-all-btn i {
+    color: #e30a23;
+    transition: transform .25s ease, color .25s ease;
+}
+
+.c7-editorial-all-btn:hover {
+    color: #fff;
+    background: #e30a23;
+    transform: translateY(-2px);
+    box-shadow: 0 10px 24px rgba(227,10,35,.17);
+}
+
+.c7-editorial-all-btn:hover i {
+    color: #fff;
+    transform: translateX(3px);
+}
+
+/* Tablet */
+
+@media (max-width: 991px) {
+    .c7-editorial-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        grid-auto-rows: auto;
+        gap: 18px;
+    }
+
+    .c7-editorial-card:first-child {
+        grid-column: 1 / -1;
+        grid-row: auto;
+        display: grid;
+        grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr);
+    }
+
+    .c7-editorial-card:first-child .c7-editorial-image {
+        height: 100%;
+        min-height: 260px;
+    }
+
+    .c7-editorial-card:first-child .c7-editorial-content {
+        padding: 24px;
+    }
+}
+
+/* Mobile */
+
+@media (max-width: 640px) {
+    .c7-editorial-section {
+        padding: 62px 16px;
+    }
+
+    .c7-editorial-heading {
+        margin-bottom: 30px;
+    }
+
+    .c7-editorial-eyebrow {
+        font-size: .64rem;
+        letter-spacing: .15em;
+    }
+
+    .c7-editorial-title {
+        font-size: clamp(2rem, 9vw, 2.55rem);
+    }
+
+    .c7-editorial-description {
+        font-size: .9rem;
+        line-height: 1.65;
+    }
+
+    .c7-editorial-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 17px;
+    }
+
+    .c7-editorial-card:first-child {
+        display: flex;
+        grid-column: auto;
+        grid-row: auto;
+    }
+
+    .c7-editorial-card:first-child .c7-editorial-image,
+    .c7-editorial-image {
+        height: 205px;
+        min-height: 0;
+    }
+
+    .c7-editorial-card:first-child .c7-editorial-content,
+    .c7-editorial-content {
+        padding: 19px;
+    }
+
+    .c7-editorial-card:first-child .c7-editorial-card-title,
+    .c7-editorial-card-title {
+        font-size: 1.2rem;
+    }
+
+    .c7-editorial-card-text {
+        font-size: .88rem;
+    }
+
+    .c7-editorial-footer {
+        margin-top: 25px;
+    }
+
+    .c7-editorial-all-btn {
+        width: 100%;
+        max-width: 300px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .c7-editorial-card,
+    .c7-editorial-image img,
+    .c7-editorial-read-btn,
+    .c7-editorial-all-btn,
+    .c7-editorial-all-btn i {
+        transition: none;
+    }
+}
+
 
 /* ===================================================
    C7 INVENTORY ULTRA
@@ -1844,4 +1992,1008 @@ input[type="radio"]:checked + .c7-pill {
     .c7-grid:has(.c7-card:only-child) {
         grid-template-columns: 1fr;
     }
+}
+
+
+/* =========================================================
+   C7 HOMEPAGE — TYPOGRAPHY REFINEMENT
+   Loaded after legacy page rules to normalize oversized type.
+========================================================= */
+
+.header-carousel .hero-subtitle {
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.22em;
+    line-height: 1.5;
+}
+
+.header-carousel .hero-left > h1.display-5 {
+    font-size: clamp(2.55rem, 4.1vw, 3.15rem) !important;
+    font-weight: 700 !important;
+    line-height: 1.08 !important;
+    letter-spacing: -0.045em;
+    margin-bottom: 1.15rem !important;
+    max-width: 560px;
+}
+
+.header-carousel .hero-description {
+    font-size: clamp(0.98rem, 1.15vw, 1.0625rem);
+    line-height: 1.75;
+    font-weight: 400;
+    max-width: 590px;
+    margin-bottom: 1.75rem;
+}
+
+.header-carousel .hero__tab__form h2 {
+    font-size: clamp(1.25rem, 1.8vw, 1.5rem);
+    line-height: 1.3;
+    font-weight: 700;
+    margin-bottom: 1.5rem;
+}
+
+.header-carousel .hero__tab__form form .select-list .select-list-item p {
+    font-size: 0.875rem;
+    line-height: 1.45;
+    font-weight: 600;
+    margin-bottom: 0.55rem;
+}
+
+.header-carousel #price-toggle,
+.header-carousel .hero__tab__form form .select-list .select-list-item .nice-select {
+    font-size: 0.9375rem;
+    font-weight: 500;
+}
+
+.header-carousel .site-btn {
+    font-size: 1rem;
+    font-weight: 700;
+}
+
+/* Homepage section headings */
+.c7-about-title {
+    font-size: clamp(2.35rem, 3.6vw, 3.25rem);
+    line-height: 1.08;
+    font-weight: 700;
+    letter-spacing: -0.035em;
+    margin-bottom: 1.25rem;
+}
+
+.c7-about-content p {
+    font-size: 1rem;
+    line-height: 1.8;
+}
+
+.c7-mini-title {
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+}
+
+.c7-feature-box h5 {
+    font-size: 1.125rem;
+    font-weight: 700;
+}
+
+.c7-feature-box p {
+    font-size: 0.9375rem;
+    line-height: 1.7;
+}
+
+.c7-articles-title {
+    font-size: clamp(2rem, 3.2vw, 2.75rem);
+    line-height: 1.12;
+    font-weight: 700;
+    letter-spacing: -0.035em;
+}
+
+.c7-articles-desc {
+    font-size: 1rem;
+    line-height: 1.75;
+}
+
+.c7-article-content {
+    padding: 1.5rem;
+}
+
+.c7-article-title {
+    font-size: 1.25rem;
+    line-height: 1.35;
+    font-weight: 700;
+    margin-bottom: 0.85rem;
+}
+
+.c7-article-text {
+    font-size: 0.9375rem;
+    line-height: 1.75;
+}
+
+/* Inventory showcase headings that also appear on the homepage */
+.categories .display-5 {
+    font-size: clamp(2rem, 3.25vw, 2.75rem) !important;
+    line-height: 1.12 !important;
+    font-weight: 700 !important;
+    letter-spacing: -0.035em !important;
+    margin-bottom: 1rem !important;
+}
+
+/* Supporting labels and small metadata */
+.model-btn,
+.c7-read-btn,
+.c7-articles-btn,
+.c7-about-btn,
+.c7-more a {
+    font-size: 0.9375rem;
+    font-weight: 600;
+}
+
+/* Arabic homepage typography */
+html[lang^="ar"] .header-carousel .hero-left > h1.display-5,
+html[lang^="ar"] .c7-about-title,
+html[lang^="ar"] .c7-articles-title,
+html[lang^="ar"] .categories .display-5 {
+    letter-spacing: 0;
+}
+
+/* Tablet */
+@media (max-width: 992px) {
+    .header-carousel .hero-left > h1.display-5 {
+        font-size: clamp(2.35rem, 5vw, 2.85rem) !important;
+    }
+
+    .c7-about-title {
+        font-size: clamp(2.25rem, 5vw, 2.75rem);
+    }
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+    .header-carousel .hero-left > h1.display-5 {
+        font-size: clamp(2rem, 8vw, 2.5rem) !important;
+        line-height: 1.1 !important;
+        letter-spacing: -0.035em;
+        margin-bottom: 1rem !important;
+    }
+
+    .header-carousel .hero-subtitle {
+        font-size: 0.6875rem;
+        letter-spacing: 0.14em;
+        margin-bottom: 0.9rem;
+    }
+
+    .header-carousel .hero-description {
+        font-size: 0.9375rem;
+        line-height: 1.7;
+        margin-bottom: 1.25rem;
+    }
+
+    .header-carousel .hero__tab__form h2 {
+        font-size: 1.2rem;
+        margin-bottom: 1.25rem;
+    }
+
+    .header-carousel .hero__tab__form form .select-list .select-list-item p {
+        font-size: 0.8125rem;
+    }
+
+    .header-carousel .site-btn {
+        font-size: 0.9375rem;
+    }
+
+    .c7-about-title {
+        font-size: clamp(2rem, 7vw, 2.5rem);
+    }
+
+    .c7-about-content p,
+    .c7-articles-desc {
+        font-size: 0.9375rem;
+    }
+
+    .c7-article-title {
+        font-size: 1.125rem;
+    }
+
+    .c7-article-text {
+        font-size: 0.875rem;
+    }
+
+    .categories .display-5 {
+        font-size: clamp(1.8rem, 7vw, 2.25rem) !important;
+    }
+}
+
+@media (max-width: 480px) {
+    .header-carousel .hero-left > h1.display-5 {
+        font-size: 2rem !important;
+    }
+
+    .header-carousel .hero__tab__form h2 {
+        font-size: 1.1rem;
+    }
+}
+
+
+/* =========================================================
+   ABOUT — RIGHT-SIDE THREE CARDS ONLY
+   ========================================================= */
+@media (min-width: 993px) {
+    .c7-about-section .c7-side-cards {
+        top: 55px;
+        right: 50px;
+        width: 330px;
+    }
+
+    .c7-about-section .c7-mini-card {
+        width: 100%;
+        min-height: 112px;
+        padding: 20px 22px;
+    }
+}
+
+
+/* =========================================================
+   C7 HERO — FILTER-FREE PREMIUM LAYOUT
+   Keeps the existing hero image and copy; gives the content
+   a balanced vertical position and a clear inventory CTA.
+   ========================================================= */
+
+.header-carousel {
+    position: relative;
+    background: #050505;
+}
+
+.header-carousel .carousel-item {
+    position: relative;
+    min-height: clamp(640px, 82vh, 820px);
+    overflow: hidden;
+}
+
+.header-carousel .hero-bg-image {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    object-fit: cover;
+    object-position: center 54%;
+    filter: brightness(.66) contrast(1.08);
+}
+
+.header-carousel .carousel-item::before {
+    background:
+        linear-gradient(90deg,
+            rgba(0, 0, 0, .86) 0%,
+            rgba(0, 0, 0, .58) 42%,
+            rgba(0, 0, 0, .18) 100%),
+        linear-gradient(0deg,
+            rgba(0, 0, 0, .42) 0%,
+            transparent 42%);
+}
+
+.header-carousel .carousel-caption {
+    position: absolute;
+    inset: 0;
+    left: 0 !important;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    padding: 105px 0 55px !important;
+    text-align: left;
+}
+
+.header-carousel .carousel-caption > .container-fluid {
+    width: 100%;
+    max-width: 1600px;
+    margin: 0 auto;
+    padding-left: clamp(24px, 7vw, 112px);
+    padding-right: clamp(24px, 7vw, 112px);
+}
+
+.header-carousel .carousel-caption .row {
+    min-height: 0;
+    align-items: center;
+}
+
+.header-carousel .hero-left {
+    width: 100%;
+    max-width: 690px;
+}
+
+.header-carousel .hero-subtitle {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 24px;
+    color: rgba(255, 255, 255, .82);
+    font-size: .75rem;
+    line-height: 1.5;
+    font-weight: 700;
+    letter-spacing: .2em;
+}
+
+.header-carousel .hero-subtitle::before {
+    content: "";
+    display: block;
+    flex: 0 0 48px;
+    width: 48px;
+    height: 2px;
+    background: #e30a23;
+}
+
+.header-carousel .hero-left > h1.display-5 {
+    max-width: 680px;
+    margin: 0 0 22px !important;
+    color: #fff !important;
+    font-size: clamp(2.8rem, 5.1vw, 4.45rem) !important;
+    font-weight: 750 !important;
+    line-height: 1.04 !important;
+    letter-spacing: -.045em;
+}
+
+.header-carousel .hero-left > h1.display-5 span {
+    display: block;
+    margin-top: .08em;
+    color: #e30a23;
+}
+
+.header-carousel .hero-description {
+    max-width: 570px;
+    margin: 0 0 30px;
+    color: rgba(255, 255, 255, .78);
+    font-size: clamp(1rem, 1.25vw, 1.125rem);
+    line-height: 1.75;
+    font-weight: 400;
+}
+
+.header-carousel .hero-actions {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.header-carousel .hero-primary-btn {
+    min-height: 54px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    padding: 0 27px;
+    border: 1px solid #e30a23;
+    border-radius: 12px;
+    background: #e30a23;
+    color: #fff;
+    text-decoration: none;
+    font-size: .95rem;
+    font-weight: 700;
+    transition: background .2s ease, border-color .2s ease,
+                transform .2s ease, box-shadow .2s ease;
+    box-shadow: 0 12px 30px rgba(227, 10, 35, .2);
+}
+
+.header-carousel .hero-primary-btn:hover {
+    transform: translateY(-2px);
+    background: #c9001d;
+    border-color: #c9001d;
+    color: #fff;
+    box-shadow: 0 16px 34px rgba(227, 10, 35, .28);
+}
+
+.header-carousel .hero-primary-btn i {
+    font-size: .85rem;
+    transition: transform .2s ease;
+}
+
+.header-carousel .hero-primary-btn:hover i {
+    transform: translateX(3px);
+}
+
+/* Tablet */
+@media (max-width: 992px) {
+    .header-carousel .carousel-item {
+        min-height: 700px;
+    }
+
+    .header-carousel .hero-bg-image {
+        object-position: 58% center;
+    }
+
+    .header-carousel .carousel-caption {
+        padding: 115px 0 55px !important;
+    }
+
+    .header-carousel .carousel-caption > .container-fluid {
+        padding-left: 6%;
+        padding-right: 6%;
+    }
+
+    .header-carousel .hero-left {
+        max-width: 620px;
+    }
+
+    .header-carousel .hero-left > h1.display-5 {
+        font-size: clamp(2.7rem, 6vw, 3.8rem) !important;
+    }
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+    .header-carousel .carousel-item {
+        min-height: 650px;
+    }
+
+    .header-carousel .hero-bg-image {
+        object-position: 62% center;
+        filter: brightness(.52) contrast(1.08);
+    }
+
+    .header-carousel .carousel-item::before {
+        background:
+            linear-gradient(90deg,
+                rgba(0, 0, 0, .82) 0%,
+                rgba(0, 0, 0, .48) 100%),
+            linear-gradient(0deg,
+                rgba(0, 0, 0, .48) 0%,
+                transparent 65%);
+    }
+
+    .header-carousel .carousel-caption {
+        align-items: center;
+        padding: 105px 0 42px !important;
+    }
+
+    .header-carousel .carousel-caption > .container-fluid {
+        padding-left: 22px;
+        padding-right: 22px;
+    }
+
+    .header-carousel .hero-subtitle {
+        gap: 10px;
+        margin-bottom: 19px;
+        font-size: .66rem;
+        letter-spacing: .13em;
+    }
+
+    .header-carousel .hero-subtitle::before {
+        flex-basis: 32px;
+        width: 32px;
+    }
+
+    .header-carousel .hero-left > h1.display-5 {
+        max-width: 520px;
+        margin-bottom: 18px !important;
+        font-size: clamp(2.35rem, 9vw, 3.35rem) !important;
+        line-height: 1.06 !important;
+        letter-spacing: -.04em;
+    }
+
+    .header-carousel .hero-description {
+        max-width: 470px;
+        margin-bottom: 25px;
+        font-size: .96rem;
+        line-height: 1.7;
+    }
+
+    .header-carousel .hero-primary-btn {
+        min-height: 50px;
+        padding: 0 22px;
+        border-radius: 10px;
+        font-size: .9rem;
+    }
+}
+
+@media (max-width: 420px) {
+    .header-carousel .carousel-item {
+        min-height: 620px;
+    }
+
+    .header-carousel .carousel-caption > .container-fluid {
+        padding-left: 18px;
+        padding-right: 18px;
+    }
+
+    .header-carousel .hero-left > h1.display-5 {
+        font-size: 2.25rem !important;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .header-carousel .hero-primary-btn,
+    .header-carousel .hero-primary-btn i {
+        transition: none;
+    }
+}
+
+
+/* =========================================================
+   C7 HERO IMAGE FRAMING + HEADER LOGO SIZE
+   ========================================================= */
+
+/* Give the hero image more vertical room and lower its framing
+   slightly so more of the vehicle is visible. */
+.header-carousel .carousel-item {
+    min-height: clamp(700px, 90vh, 900px);
+}
+
+.header-carousel .hero-bg-image {
+    object-position: center 42%;
+}
+
+/* Enlarge the existing brand logo without changing navbar links. */
+.nav-bar .navbar-logo {
+    display: inline-flex;
+    align-items: center;
+    flex: 0 0 auto;
+}
+
+.nav-bar .navbar-logo img {
+    display: block;
+    width: 128px;
+    height: auto;
+    max-height: 96px;
+    object-fit: contain;
+}
+
+/* Tablet */
+@media (max-width: 992px) {
+    .header-carousel .carousel-item {
+        min-height: 760px;
+    }
+
+    .header-carousel .hero-bg-image {
+        object-position: 58% 42%;
+    }
+
+    .nav-bar .navbar-logo img {
+        width: 116px;
+        max-height: 86px;
+    }
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+    .header-carousel .carousel-item {
+        min-height: 680px;
+    }
+
+    .header-carousel .hero-bg-image {
+        object-position: 62% 40%;
+    }
+
+    .nav-bar .navbar-logo img {
+        width: 104px;
+        max-height: 76px;
+    }
+}
+
+
+
+/* =========================================================
+   C7 MOTORS — LIGHT LUXURY BRAND GALLERY
+   Static, responsive logo gallery. Uses the existing Django
+   static asset paths from the original homepage markup.
+========================================================= */
+
+.c7-brand-gallery {
+    position: relative;
+    isolation: isolate;
+    padding: clamp(58px, 6vw, 88px) 24px;
+    overflow: hidden;
+    background:
+        radial-gradient(ellipse at 50% 0%, rgba(255,255,255,.98), transparent 62%),
+        #f5f6f7;
+    border-top: 1px solid #eceef0;
+    border-bottom: 1px solid #e9ebee;
+}
+
+.c7-brand-gallery__container {
+    width: min(100%, 1440px);
+    margin: 0 auto;
+}
+
+.c7-brand-gallery__heading {
+    max-width: 650px;
+    margin: 0 auto 38px;
+    text-align: center;
+}
+
+.c7-brand-gallery__eyebrow {
+    display: inline-block;
+    margin-bottom: 12px;
+    color: #8a9098;
+    font-size: .7rem;
+    font-weight: 800;
+    letter-spacing: .2em;
+    line-height: 1.5;
+}
+
+.c7-brand-gallery__heading h2 {
+    margin: 0;
+    color: #171a1f;
+    font-size: clamp(1.8rem, 3vw, 2.45rem);
+    font-weight: 750;
+    letter-spacing: -.045em;
+    line-height: 1.15;
+}
+
+.c7-brand-gallery__heading h2 span {
+    color: #c8102e;
+}
+
+.c7-brand-gallery__heading p {
+    margin: 13px 0 0;
+    color: #737b85;
+    font-size: .96rem;
+    line-height: 1.7;
+}
+
+.c7-brand-gallery__grid {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.c7-brand-card {
+    position: relative;
+    display: flex;
+    min-width: 0;
+    min-height: 154px;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    padding: 20px 14px 16px;
+    overflow: hidden;
+    background: rgba(255,255,255,.92);
+    border: 1px solid #e8eaed;
+    border-radius: 16px;
+    box-shadow: 0 4px 16px rgba(20, 28, 38, .035);
+    transition:
+        transform .25s ease,
+        border-color .25s ease,
+        box-shadow .25s ease,
+        background-color .25s ease;
+}
+
+.c7-brand-card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 18%;
+    right: 18%;
+    height: 2px;
+    border-radius: 0 0 3px 3px;
+    background: #c8102e;
+    opacity: 0;
+    transform: scaleX(.55);
+    transition: opacity .25s ease, transform .25s ease;
+}
+
+.c7-brand-card:hover {
+    z-index: 1;
+    transform: translateY(-5px);
+    background: #fff;
+    border-color: rgba(200, 16, 46, .2);
+    box-shadow: 0 14px 32px rgba(20, 28, 38, .09);
+}
+
+.c7-brand-card:hover::before {
+    opacity: 1;
+    transform: scaleX(1);
+}
+
+.c7-brand-logo {
+    display: flex;
+    width: 100%;
+    height: 76px;
+    align-items: center;
+    justify-content: center;
+}
+
+.c7-brand-logo img {
+    display: block;
+    width: min(100%, 128px);
+    height: 100%;
+    object-fit: contain;
+    object-position: center;
+    transition: transform .25s ease;
+}
+
+.c7-brand-card:hover .c7-brand-logo img {
+    transform: scale(1.06);
+}
+
+.c7-brand-name {
+    color: #515963;
+    font-size: .78rem;
+    font-weight: 700;
+    line-height: 1.3;
+    text-align: center;
+    letter-spacing: .015em;
+}
+
+/* Large laptop */
+@media (max-width: 1200px) {
+    .c7-brand-gallery__grid {
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+    }
+}
+
+/* Tablet */
+@media (max-width: 768px) {
+    .c7-brand-gallery {
+        padding: 52px 20px;
+    }
+
+    .c7-brand-gallery__heading {
+        margin-bottom: 28px;
+    }
+
+    .c7-brand-gallery__grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 12px;
+    }
+
+    .c7-brand-card {
+        min-height: 132px;
+        padding: 16px 10px 13px;
+        border-radius: 13px;
+    }
+
+    .c7-brand-logo {
+        height: 64px;
+    }
+
+    .c7-brand-logo img {
+        width: min(100%, 108px);
+    }
+}
+
+/* Mobile */
+@media (max-width: 480px) {
+    .c7-brand-gallery {
+        padding: 44px 16px;
+    }
+
+    .c7-brand-gallery__eyebrow {
+        font-size: .6rem;
+        letter-spacing: .14em;
+    }
+
+    .c7-brand-gallery__heading p {
+        max-width: 330px;
+        margin-left: auto;
+        margin-right: auto;
+        font-size: .88rem;
+    }
+
+    .c7-brand-gallery__grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+    }
+
+    .c7-brand-card {
+        min-height: 126px;
+    }
+
+    .c7-brand-logo {
+        height: 62px;
+    }
+
+    .c7-brand-name {
+        font-size: .75rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .c7-brand-card,
+    .c7-brand-card::before,
+    .c7-brand-logo img {
+        transition: none;
+    }
+
+    .c7-brand-card:hover {
+        transform: none;
+    }
+}
+
+
+/* =========================================================
+   C7 BRAND GALLERY — LARGER LOGOS
+   Increase the visual presence of each existing brand mark
+   while keeping the original image proportions.
+========================================================= */
+
+.c7-brand-card {
+    min-height: 174px;
+    gap: 10px;
+}
+
+.c7-brand-logo {
+    height: 104px;
+}
+
+.c7-brand-logo img {
+    width: min(100%, 176px);
+}
+
+@media (max-width: 768px) {
+    .c7-brand-card {
+        min-height: 150px;
+    }
+
+    .c7-brand-logo {
+        height: 88px;
+    }
+
+    .c7-brand-logo img {
+        width: min(100%, 150px);
+    }
+}
+
+@media (max-width: 480px) {
+    .c7-brand-card {
+        min-height: 142px;
+    }
+
+    .c7-brand-logo {
+        height: 82px;
+    }
+
+    .c7-brand-logo img {
+        width: min(100%, 138px);
+    }
+}
+
+
+/* =========================================================
+   C7 BRAND GALLERY — EXTRA LARGE LOGOS (V3)
+========================================================= */
+
+.c7-brand-card {
+    min-height: 194px;
+    gap: 8px;
+    padding: 16px 12px 14px;
+}
+
+.c7-brand-logo {
+    height: 132px;
+}
+
+.c7-brand-logo img {
+    width: min(100%, 220px);
+}
+
+.c7-brand-name {
+    font-size: .8rem;
+}
+
+@media (max-width: 768px) {
+    .c7-brand-card {
+        min-height: 166px;
+        padding: 13px 9px 12px;
+    }
+
+    .c7-brand-logo {
+        height: 108px;
+    }
+
+    .c7-brand-logo img {
+        width: min(100%, 178px);
+    }
+}
+
+@media (max-width: 480px) {
+    .c7-brand-card {
+        min-height: 154px;
+    }
+
+    .c7-brand-logo {
+        height: 98px;
+    }
+
+    .c7-brand-logo img {
+        width: min(100%, 158px);
+    }
+}
+
+
+/* =========================================================
+   C7 ARTICLES — THREE-COLUMN ROW
+   All three article cards sit side by side on desktop.
+========================================================= */
+
+.c7-editorial-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-auto-rows: auto;
+    align-items: stretch;
+}
+
+.c7-editorial-card:first-child {
+    grid-row: auto;
+    grid-column: auto;
+    display: flex;
+}
+
+.c7-editorial-card:first-child .c7-editorial-image,
+.c7-editorial-image {
+    height: 205px;
+    min-height: 0;
+}
+
+.c7-editorial-card:first-child .c7-editorial-content,
+.c7-editorial-content {
+    padding: 20px;
+}
+
+.c7-editorial-card:first-child .c7-editorial-card-title,
+.c7-editorial-card-title {
+    font-size: 1.2rem;
+}
+
+@media (max-width: 991px) and (min-width: 641px) {
+    .c7-editorial-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .c7-editorial-card:first-child {
+        grid-column: auto;
+        grid-row: auto;
+        display: flex;
+    }
+
+    .c7-editorial-card:first-child .c7-editorial-image,
+    .c7-editorial-image {
+        height: 190px;
+        min-height: 0;
+    }
+}
+
+@media (max-width: 640px) {
+    .c7-editorial-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+
+/* Give the three article cards more breathing room */
+.c7-editorial-container {
+    width: min(100%, 1380px);
+}
+
+.c7-editorial-grid {
+    column-gap: 32px;
+    row-gap: 28px;
+}
+
+.c7-editorial-card {
+    border-radius: 28px;
+}
+
+@media (max-width: 991px) {
+    .c7-editorial-grid {
+        column-gap: 22px;
+        row-gap: 22px;
+    }
+}
+
+@media (max-width: 640px) {
+    .c7-editorial-grid {
+        gap: 18px;
+    }
+}
+
+
+
+/* Read More arrow stays visible when main.js updates button.textContent */
+.c7-editorial-read-btn::after {
+    content: "→";
+    display: inline-block;
+    margin-left: 10px;
+    font-size: 16px;
+    line-height: 1;
+    transition: transform .25s ease;
+}
+
+.c7-editorial-read-btn:hover::after {
+    transform: translateX(4px);
 }

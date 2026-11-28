@@ -45,7 +45,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
     <!-- Fonts -->
-    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Noto+Sans+Arabic:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
     <!-- Font Awesome -->
     <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.15.4/css/all.css">
@@ -53,8 +53,8 @@
     <!-- CSS  -->
         <link rel="stylesheet" href="{% static 'lib/animate/animate.min.css' %}">
         <link rel="stylesheet" href="{% static 'css/bootstrap.min.css' %}">
-        <link rel="stylesheet" href="{% static 'css/nice-select.min.css' %}">
         <link rel="stylesheet" href="{% static 'css/style.css' %}">
+        <link rel="stylesheet" href="{% static 'css/base.css' %}">
 </head>
 
 <body>
@@ -109,39 +109,39 @@
             <div class="collapse navbar-collapse justify-content-between" id="navbarCollapse">
                 <ul class="navbar-nav mx-auto align-items-center text-center gap-3 gap-lg-3 flex-wrap">
                     <li class="nav-item">
-                        <a href="{% url 'c7_motors:home' %}"  style="font-size: 17px;" class="nav-link fw-semibold active">
+                        <a href="{% url 'c7_motors:home' %}"  class="nav-link fw-semibold active">
                         <i class="fas fa-home me-1"></i> {% trans "Home" %}
                         </a>
                     </li>
                     <li class="nav-item">
-                        <a href="{% url 'c7_motors:about' %}" style="font-size: 17px;" class="nav-link text-light fw-semibold">
+                        <a href="{% url 'c7_motors:about' %}" class="nav-link text-light fw-semibold">
                         <i class="fas fa-info-circle me-1"></i> {% trans "About" %}
                         </a>
                     </li>
                     <li class="nav-item">
-                        <a href="{% url 'c7_motors:financing' %}" style="font-size: 17px;" class="nav-link text-light fw-semibold">
+                        <a href="{% url 'c7_motors:financing' %}" class="nav-link text-light fw-semibold">
                         <i class="fas fa-hand-holding-usd me-1"></i> {% trans "Financing" %}
                         </a>
                     </li>
                     <li class="nav-item">
-                        <a href="{% url 'c7_motors:inventory' %}" style="font-size: 17px;" class="nav-link text-light fw-semibold">
+                        <a href="{% url 'c7_motors:inventory' %}" class="nav-link text-light fw-semibold">
                         <i class="fas fa-car-side me-1"></i> {% trans "Inventory" %}
                         </a>
                     </li>
                     <li class="nav-item">
-                        <a href="{% url 'c7_motors:articles' %}" style="font-size: 17px;" class="nav-link text-light fw-semibold">
+                        <a href="{% url 'c7_motors:articles' %}" class="nav-link text-light fw-semibold">
                         <i class="fas fa-file-alt me-1"></i> {% trans "Articles" %}
                         </a>
                     </li>
                     <li class="nav-item">
-                        <a href="{% url 'c7_motors:contact_us' %}" style="font-size: 17px;" class="nav-link text-light fw-semibold">
+                        <a href="{% url 'c7_motors:contact_us' %}" class="nav-link text-light fw-semibold">
                         <i class="fas fa-phone-alt me-1"></i> {% trans "Contact" %}
                         </a>
                     </li>
 
                     <!-- Language Dropdown -->
                     <li class="nav-item dropdown">
-                        <a style="font-size: 17px;" class="nav-link dropdown-toggle fw-semibold d-flex align-items-center justify-content-center text-light" 
+                        <a class="nav-link dropdown-toggle fw-semibold d-flex align-items-center justify-content-center text-light" 
                          id="languageDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
                         <i class="fas fa-globe me-1"></i>
                         {% get_current_language as LANGUAGE_CODE %}

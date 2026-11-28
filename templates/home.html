@@ -82,158 +82,12 @@
                                         {% trans 'Exceptional performance, elegance, and unbeatable value.' %}
                                     </p>
 
-                                    <!-- SEARCH BOX -->
-
-                                    <div class="search-container">
-
-                                        <div class="hero__tab">
-
-                                            <div class="tab-content">
-
-                                                <div class="tab-pane active" id="tab-1" role="tabpanel">
-
-                                                    <div class="hero__tab__form">
-
-                                                        <h2>
-                                                            <i class="fa fa-search me-2 text-danger"></i>
-                                                            {% trans 'Find Your Dream Car' %}
-                                                        </h2>
-
-                                                        <form method="get" action="{% url 'c7_motors:inventory' %}">
-
-                                                            <div class="select-list">
-
-                                                                <!-- YEAR -->
-
-                                                                <div class="select-list-item">
-
-                                                                    <p>{% trans 'Year' %}</p>
-
-                                                                    <select name="year">
-
-                                                                        <option value="">
-                                                                            {% trans 'Select Year' %}
-                                                                        </option>
-
-                                                                        {% for year in models_years %}
-
-                                                                            <option value="{{ year }}">
-                                                                                {{ year }}
-                                                                            </option>
-
-                                                                        {% endfor %}
-
-                                                                    </select>
-
-                                                                </div>
-
-                                                                <!-- BRAND -->
-
-                                                                <div class="select-list-item">
-
-                                                                    <p>{% trans 'Brand' %}</p>
-
-                                                                    <select name="brand">
-
-                                                                        <option value="">
-                                                                            {% trans 'Select Brand' %}
-                                                                        </option>
-
-                                                                        {% for car_brand in cars_brands %}
-
-                                                                            <option value="{{ car_brand }}">
-                                                                                {{ car_brand }}
-                                                                            </option>
-
-                                                                        {% endfor %}
-
-                                                                    </select>
-
-                                                                </div>
-
-                                                                <!-- BODY STYLE -->
-
-                                                                <div class="select-list-item">
-
-                                                                    <p>{% trans 'Body Style' %}</p>
-
-                                                                    <select name="style">
-
-                                                                        <option value="">
-                                                                            {% trans 'Select Body Style' %}
-                                                                        </option>
-
-                                                                        <option value="SUV">{% trans 'SUV' %}</option>
-                                                                        <option value="Sedan">{% trans 'Sedan' %}</option>
-                                                                        <option value="Hybrid">{% trans 'Hybrid' %}</option>
-                                                                        <option value="Electric">{% trans 'Electric' %}</option>
-                                                                        <option value="Coupe">{% trans 'Coupe' %}</option>
-                                                                        <option value="Hatchback">{% trans 'Hatchback' %}</option>
-
-                                                                    </select>
-
-                                                                </div>
-
-                                                                <!-- PRICE -->
-
-                                                                <div class="select-list-item price-group">
-
-                                                                    <p>{% trans 'Price' %}</p>
-
-                                                                    <div class="price-wrapper">
-
-                                                                        <input type="text" id="price-toggle" readonly placeholder="Select Price Range">
-
-                                                                        <span>{% trans 'UAE' %}</span>
-
-                                                                    </div>
-
-                                                                    <div class="price-dropdown">
-
-                                                                        <label>{% trans 'From' %}</label>
-
-                                                                        <div class="price-field">
-                                                                            <input type="number" name="price_from" placeholder="0">
-                                                                        </div>
-
-                                                                        <label>{% trans 'Upto' %}</label>
-
-                                                                        <div class="price-field">
-                                                                            <input type="number" name="price_to" placeholder="Any">
-                                                                        </div>
-
-                                                                        <button type="button" class="apply-price-btn" onclick="applyPrice()">
-                                                                            {% trans 'Apply' %}
-                                                                        </button>
-
-                                                                    </div>
-
-                                                                </div>
-
-                                                            </div>
-
-                                                            <!-- BUTTON -->
-
-                                                            <button type="submit" class="site-btn">
-
-                                                                {% trans 'Search Cars' %}
-
-                                                                <i class="fa fa-arrow-right ms-2"></i>
-
-                                                            </button>
-
-                                                        </form>
-
-                                                    </div>
-
-                                                </div>
-
-                                            </div>
-
-                                        </div>
-
+                                    <div class="hero-actions">
+                                        <a href="{% url 'c7_motors:inventory' %}" class="hero-primary-btn">
+                                            {% trans 'Browse Inventory' %}
+                                            <i class="fas fa-arrow-right" aria-hidden="true"></i>
+                                        </a>
                                     </div>
-
                                 </div>
 
                             </div>
@@ -252,38 +106,103 @@
 
 </div>
 
-<!-- LOGOS SECTION -->
+<!-- C7 LIGHT LUXURY BRAND GALLERY -->
+<section class="c7-brand-gallery" aria-labelledby="c7-brand-gallery-title">
+    <div class="c7-brand-gallery__container">
+        <header class="c7-brand-gallery__heading">
+            <span class="c7-brand-gallery__eyebrow">{% trans 'A WORLD OF AUTOMOTIVE EXCELLENCE' %}</span>
+            <h2 id="c7-brand-gallery-title">{% trans 'Explore Our' %} <span>{% trans 'Brands' %}</span></h2>
+            <p>{% trans 'Discover exceptional vehicles from the world’s most respected automotive marques.' %}</p>
+        </header>
 
-<div class="logos">
-
-    <div class="logos-slide">
-
-        <img loading="eager" src="{% static 'logos/bentley.webp' %}" alt="{% trans 'Bentley logo' %}">
-        <img loading="eager" src="{% static 'logos/gmc.webp' %}" alt="{% trans 'GMC logo' %}">
-        <img loading="eager" src="{% static 'logos/ferrari.webp' %}" alt="{% trans 'Ferrari logo' %}">
-        <img loading="eager" src="{% static 'logos/ford.webp' %}" alt="{% trans 'Ford logo' %}">
-        <img loading="eager" src="{% static 'logos/bmw.webp' %}" alt="{% trans 'BMW logo' %}">
-        <img loading="eager" src="{% static 'logos/lamborghini.webp' %}" alt="{% trans 'Lamborghini logo' %}">
-        <img loading="eager" src="{% static 'logos/rolls_royce.webp' %}" alt="{% trans 'Rolls Royce logo' %}">
-
+        <div class="c7-brand-gallery__grid">
+        <article class="c7-brand-card">
+            <div class="c7-brand-logo">
+                <img src="{% static 'logos/bentley.webp' %}" alt="Bentley logo" loading="lazy" decoding="async">
+            </div>
+            <span class="c7-brand-name">Bentley</span>
+        </article>
+        <article class="c7-brand-card">
+            <div class="c7-brand-logo">
+                <img src="{% static 'logos/gmc.webp' %}" alt="GMC logo" loading="lazy" decoding="async">
+            </div>
+            <span class="c7-brand-name">GMC</span>
+        </article>
+        <article class="c7-brand-card">
+            <div class="c7-brand-logo">
+                <img src="{% static 'logos/ferrari.webp' %}" alt="Ferrari logo" loading="lazy" decoding="async">
+            </div>
+            <span class="c7-brand-name">Ferrari</span>
+        </article>
+        <article class="c7-brand-card">
+            <div class="c7-brand-logo">
+                <img src="{% static 'logos/ford.webp' %}" alt="Ford logo" loading="lazy" decoding="async">
+            </div>
+            <span class="c7-brand-name">Ford</span>
+        </article>
+        <article class="c7-brand-card">
+            <div class="c7-brand-logo">
+                <img src="{% static 'logos/bmw.webp' %}" alt="BMW logo" loading="lazy" decoding="async">
+            </div>
+            <span class="c7-brand-name">BMW</span>
+        </article>
+        <article class="c7-brand-card">
+            <div class="c7-brand-logo">
+                <img src="{% static 'logos/lamborghini.webp' %}" alt="Lamborghini logo" loading="lazy" decoding="async">
+            </div>
+            <span class="c7-brand-name">Lamborghini</span>
+        </article>
+        <article class="c7-brand-card">
+            <div class="c7-brand-logo">
+                <img src="{% static 'logos/rolls_royce.webp' %}" alt="Rolls Royce logo" loading="lazy" decoding="async">
+            </div>
+            <span class="c7-brand-name">Rolls Royce</span>
+        </article>
+        <article class="c7-brand-card">
+            <div class="c7-brand-logo">
+                <img src="{% static 'logos/nissan.webp' %}" alt="Nissan logo" loading="lazy" decoding="async">
+            </div>
+            <span class="c7-brand-name">Nissan</span>
+        </article>
+        <article class="c7-brand-card">
+            <div class="c7-brand-logo">
+                <img src="{% static 'logos/porsche.webp' %}" alt="Porsche logo" loading="lazy" decoding="async">
+            </div>
+            <span class="c7-brand-name">Porsche</span>
+        </article>
+        <article class="c7-brand-card">
+            <div class="c7-brand-logo">
+                <img src="{% static 'logos/mercedes.webp' %}" alt="Mercedes logo" loading="lazy" decoding="async">
+            </div>
+            <span class="c7-brand-name">Mercedes</span>
+        </article>
+        <article class="c7-brand-card">
+            <div class="c7-brand-logo">
+                <img src="{% static 'logos/dodge.webp' %}" alt="Dodge logo" loading="lazy" decoding="async">
+            </div>
+            <span class="c7-brand-name">Dodge</span>
+        </article>
+        <article class="c7-brand-card">
+            <div class="c7-brand-logo">
+                <img src="{% static 'logos/kia.webp' %}" alt="Kia logo" loading="lazy" decoding="async">
+            </div>
+            <span class="c7-brand-name">Kia</span>
+        </article>
+        <article class="c7-brand-card">
+            <div class="c7-brand-logo">
+                <img src="{% static 'logos/lexus.webp' %}" alt="Lexus logo" loading="lazy" decoding="async">
+            </div>
+            <span class="c7-brand-name">Lexus</span>
+        </article>
+        <article class="c7-brand-card">
+            <div class="c7-brand-logo">
+                <img src="{% static 'logos/tesla.webp' %}" alt="Tesla logo" loading="lazy" decoding="async">
+            </div>
+            <span class="c7-brand-name">Tesla</span>
+        </article>
+        </div>
     </div>
-
-    <div class="logos-slide">
-
-        <img loading="eager" src="{% static 'logos/nissan.webp' %}" alt="{% trans 'Nissan logo' %}">
-        <img loading="eager" src="{% static 'logos/porsche.webp' %}" alt="{% trans 'Porsche logo' %}">
-        <img loading="eager" src="{% static 'logos/mercedes.webp' %}" alt="{% trans 'Mercedes logo' %}">
-        <img loading="eager" src="{% static 'logos/dodge.webp' %}" alt="{% trans 'Dodge logo' %}">
-        <img loading="eager" src="{% static 'logos/kia.webp' %}" alt="{% trans 'Kia logo' %}">
-        <img loading="eager" src="{% static 'logos/lexus.webp' %}" alt="{% trans 'Lexus logo' %}">
-        <img loading="eager" src="{% static 'logos/tesla.webp' %}" alt="{% trans 'Tesla logo' %}">
-
-    </div>
-
-</div>
-
-
-<!-- Car categories Start -->
+</section><!-- Car categories Start -->
 
 <div class="container-fluid categories py-5">
     <div class="container" style="padding: 0%;">
@@ -516,8 +435,8 @@
                         </div>
 
                         <div>
-                            <h5>{% trans 'PREMIUM' %}</h5>
-                            <span>{% trans 'QUALITY' %}</span>
+                            <h5>{% trans 'Rigorous Inspections' %}</h5>
+                            <span>{% trans 'Every car is thoroughly checked for your safety.' %}</span>
                         </div>
 
                     </div>
@@ -529,8 +448,8 @@
                         </div>
 
                         <div>
-                            <h5>{% trans 'TRUSTED' %}</h5>
-                            <span>{% trans 'SERVICE' %}</span>
+                            <h5>{% trans 'Trusted by Thousands' %}</h5>
+                            <span>{% trans 'Years of experience and happy customers.' %}</span>
                         </div>
 
                     </div>
@@ -542,8 +461,8 @@
                         </div>
 
                         <div>
-                            <h5>{% trans 'DEDICATED' %}</h5>
-                            <span>{% trans 'SUPPORT' %}</span>
+                            <h5>{% trans 'Dedicated Support' %}</h5>
+                            <span>{% trans 'We’re here to assist you at every step.' %}</span>
                         </div>
 
                     </div>
@@ -553,149 +472,95 @@
             </div>
 
         </div>
-
-        <!-- BOTTOM FEATURES -->
-
-        <div class="c7-bottom-features">
-
-            <div class="c7-feature-box">
-
-                <i class="fas fa-shield-alt"></i>
-
-                <div>
-                    <h5>{% trans 'Rigorous Inspections' %}</h5>
-                    <p>{% trans 'Every car is thoroughly checked for your safety.' %}</p>
-                </div>
-
-            </div>
-
-            <div class="c7-feature-box">
-
-                <i class="fas fa-tags"></i>
-
-                <div>
-                    <h5>{% trans 'Transparent Pricing' %}</h5>
-                    <p>{% trans 'No hidden fees, only honest and fair deals.' %}</p>
-                </div>
-
-            </div>
-
-            <div class="c7-feature-box">
-
-                <i class="fas fa-handshake"></i>
-
-                <div>
-                    <h5 style="white-space: nowrap;">{% trans 'Trusted by Thousands' %}</h5>
-                    <p>{% trans 'Years of experience and happy customers.' %}</p>
-                </div>
-
-            </div>
-
-            <div class="c7-feature-box">
-
-                <i class="fas fa-headset"></i>
-
-                <div>
-                    <h5>{% trans 'Dedicated Support' %}</h5>
-                    <p>{% trans 'We’re here to assist you at every step.' %}</p>
-                </div>
-
-            </div>
-
-        </div>
-
     </div>
 
 </section>
 
-<!-- C7 ARTICLES SECTION -->
+<!-- C7 ARTICLES — EDITORIAL GALLERY -->
 
-<section class="c7-articles-section">
+<section class="c7-editorial-section">
 
-    <div class="container">
+    <div class="c7-editorial-container">
 
-        <!-- TITLE -->
+        <!-- SECTION HEADING -->
 
-        <div class="c7-articles-head text-center">
+        <div class="c7-editorial-heading">
 
-            <h1 class="c7-articles-title">
-                {% trans "Articles" %}
-            </h1>
+            <span class="c7-editorial-eyebrow">
+                {% trans "INSIGHTS & EXPERT GUIDES" %}
+            </span>
 
-            <p class="c7-articles-desc">
-                {% trans "All the articles on this page are written by our dedicated team at C7 Motors to keep you informed, inspired, and confident when it comes to car ownership in the UAE. From expert tips to the latest trends, everything here is crafted to support your journey on the road" %}
+            <h2 class="c7-editorial-title">
+                {% trans "Latest" %} <span>{% trans "Articles" %}</span>
+            </h2>
+
+            <p class="c7-editorial-description">
+                {% trans "Stay up to date with expert tips, buying guides, and the latest automotive trends." %}
             </p>
 
         </div>
 
-        <!-- GRID -->
+        <!-- EDITORIAL GRID -->
 
-        <div class="row g-4">
+        <div class="c7-editorial-grid">
 
             {% for article in articles %}
 
-            <div class="col-lg-4 col-md-6">
+            <article class="c7-editorial-card">
 
-                <div class="c7-article-card">
+                <div class="c7-editorial-image">
 
-                    <!-- IMAGE -->
+                    <img src="{{ article.image.url }}"
+                         alt="{% trans 'Article Image' %}"
+                         loading="lazy"
+                         decoding="async">
 
-                    <div class="c7-article-image">
-
-                        <img src="{{ article.image.url }}" alt="{% trans 'Article Image' %}">
-
-                        <span class="c7-article-badge">
-                            {% trans "Tips" %}
-                        </span>
-
-                    </div>
-
-                    <!-- CONTENT -->
-
-                    <div class="c7-article-content">
-
-                        <h3 class="c7-article-title">
-                            {{ article.title }}
-                        </h3>
-
-                        <p class="c7-article-text">
-
-                            {{ article.header }}
-
-                            <span class="more-text">
-                                {{ article.read_more }}
-                            </span>
-
-                        </p>
-
-                        <button type="button"
-                                onclick="toggleReadMore(this)"
-                                class="c7-read-btn"
-                                data-more-text="{% trans 'Read More' %}"
-                                data-less-text="{% trans 'Read Less' %}">
-
-                            {% trans "Read More" %}
-
-                        </button>
-
-                    </div>
+                    <span class="c7-editorial-badge">
+                        <i class="fas fa-lightbulb" aria-hidden="true"></i>
+                        {% trans "Tips" %}
+                    </span>
 
                 </div>
 
-            </div>
+                <div class="c7-editorial-content c7-article-content">
+
+                    <div class="c7-editorial-meta">
+                        <span class="c7-editorial-meta-dot"></span>
+                        {% trans "C7 Motors Insights" %}
+                    </div>
+
+                    <h3 class="c7-editorial-card-title">
+                        {{ article.title }}
+                    </h3>
+
+                    <p class="c7-editorial-card-text">
+                        {{ article.header }}
+                        <span class="more-text">{{ article.read_more }}</span>
+                    </p>
+
+                    <button type="button"
+                            onclick="toggleReadMore(this)"
+                            class="c7-editorial-read-btn"
+                            data-more-text="{% trans 'Read More' %}"
+                            data-less-text="{% trans 'Read Less' %}">
+                        {% trans "Read More" %}
+                    </button>
+
+                </div>
+
+            </article>
 
             {% endfor %}
 
         </div>
 
-        <!-- BUTTON -->
+        <!-- ALL ARTICLES -->
 
-        <div class="text-center mt-5">
-
-            <a href="{% url 'c7_motors:articles' %}" class="c7-articles-btn">
+        <div class="c7-editorial-footer">
+            <a href="{% url 'c7_motors:articles' %}" class="c7-editorial-all-btn">
                 {% trans "More Articles" %}
+                <i class="fas fa-arrow-right" aria-hidden="true"></i>
             </a>
-
         </div>
 
     </div>
@@ -706,7 +571,6 @@
 <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.4/jquery.min.js"></script>
 
 <!-- Template Javascript -->
-<script src="{% static 'js/jquery.nice-select.min.js' %}"></script>
 <script src="{% static 'js/main3.js'%}"></script>
 
 {% endblock %}
