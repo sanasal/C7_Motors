@@ -120,179 +120,6 @@
 }
 
 /* =========================
-   SEARCH BOX
-========================= */
-
-.search-container {
-    background: linear-gradient(
-        145deg,
-        rgba(15,15,15,.82),
-        rgba(5,5,5,.68)
-    );
-
-    backdrop-filter: blur(22px);
-    -webkit-backdrop-filter: blur(22px);
-
-    border: 1px solid rgba(255,255,255,.06);
-    border-radius: 30px;
-    padding: 30px;
-    max-width: 640px;
-    position: relative;
-    box-shadow: 0 30px 80px rgba(0,0,0,.45);
-    margin-top: 20px;
-}
-
-/* RED GLOW */
-
-.search-container::before {
-    content: '';
-    position: absolute;
-    width: 450px;
-    height: 450px;
-    top: -220px;
-    left: -220px;
-
-    background: radial-gradient(
-        circle,
-        rgba(227,10,35,.18),
-        transparent 70%
-    );
-
-    pointer-events: none;
-}
-
-/* =========================
-   SEARCH TITLE
-========================= */
-
-.hero__tab__form h2 {
-    font-size: 27px;
-    color: #fff;
-    margin-bottom: 34px;
-    font-weight: 700;
-}
-
-/* =========================
-   FORM GRID
-========================= */
-
-.hero__tab__form form .select-list {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 18px;
-}
-
-.hero__tab__form form .select-list .select-list-item {
-    flex: 1 1 calc(50% - 18px);
-}
-
-/* =========================
-   LABELS
-========================= */
-
-.hero__tab__form form .select-list .select-list-item p {
-    color: #d8d8d8;
-    margin-bottom: 10px;
-    font-size: 15px;
-    font-weight: 500;
-}
-
-/* =========================
-   INPUTS
-========================= */
-
-.price-wrapper {
-    position: relative;
-    width: 100%;
-}
-
-.price-wrapper input {
-    width: 100%;
-    padding-right: 70px;
-}
-
-.price-wrapper span {
-    position: absolute;
-    right: 20px;
-    top: 50%;
-    transform: translateY(-50%);
-    color: #999;
-    font-size: 14px;
-    font-weight: 700;
-    pointer-events: none;
-}
-
-.price-field {
-    position: relative;
-    margin-bottom: 18px;
-}
-
-.price-field input {
-    width: 100%;
-    height: 56px;
-    border-radius: 14px;
-    border: 1px solid #ddd;
-    padding: 0 75px 0 18px;
-    font-size: 15px;
-    font-weight: 600;
-    background: #fff;
-}
-
-.price-field span {
-    position: absolute;
-    right: 18px;
-    top: 50%;
-    transform: translateY(-50%);
-    color: #999;
-    font-size: 13px;
-    font-weight: 700;
-    pointer-events: none;
-}
-
-.apply-price-btn {
-    width: 100%;
-    height: 56px;
-    border: none;
-    border-radius: 14px;
-    background: linear-gradient(
-        135deg,
-        #ff1737,
-        #b40019
-    );
-    color: #fff;
-    font-size: 16px;
-    font-weight: 700;
-    margin-top: 10px;
-    transition: .35s ease;
-}
-
-.apply-price-btn:hover {
-    transform: translateY(-3px);
-    box-shadow: 0 15px 35px rgba(227,10,35,.25);
-}
-.hero__tab__form form .select-list .select-list-item .nice-select,
-#price-toggle {
-    width: 100%;
-    height: 62px;
-    line-height: 62px;
-    border-radius: 18px;
-    background: rgba(255,255,255,.04);
-    border: 1px solid rgba(255,255,255,.08);
-    color: #fff;
-    padding: 0 20px;
-    font-size: 16px;
-    transition: .35s ease;
-}
-
-/* INPUT HOVER */
-
-.hero__tab__form form .select-list .select-list-item .nice-select:hover,
-#price-toggle:hover {
-    border-color: rgba(227,10,35,.5);
-    box-shadow: 0 0 0 4px rgba(227,10,35,.08);
-}
-
-/* =========================
    BUTTON
 ========================= */
 
@@ -1707,8 +1534,8 @@ input[type="radio"]:checked + .c7-pill {
 /* TITLE */
 
 .c7-title {
-    font-size: 25px;
-    font-weight: 900;
+    font-size: 22px;
+    font-weight: 800;
     color: #111;
     line-height: 1.1;
     margin-bottom: 24px;
@@ -1730,7 +1557,7 @@ input[type="radio"]:checked + .c7-pill {
 }
 
 .c7-price {
-    font-size: 25px;
+    font-size: 20px;
     font-weight: 900;
     color: #111;
     line-height: 1;
@@ -2982,18 +2809,369 @@ html[lang^="ar"] .categories .display-5 {
     }
 }
 
+/* =========================================================
+   C7 HERO — FINAL TYPOGRAPHY & DESKTOP LOGO REFINEMENT
+   Keep this block at the very end of home.css.
+========================================================= */
 
-
-/* Read More arrow stays visible when main.js updates button.textContent */
-.c7-editorial-read-btn::after {
-    content: "→";
-    display: inline-block;
-    margin-left: 10px;
-    font-size: 16px;
-    line-height: 1;
-    transition: transform .25s ease;
+/* Hero title */
+.header-carousel .hero-left > h1.display-5 {
+    font-size: clamp(42px, 3.8vw, 56px) !important;
+    line-height: 1.08 !important;
+    letter-spacing: -2.5px !important;
+    font-weight: 750 !important;
+    max-width: 620px;
+    margin-bottom: 20px !important;
 }
 
-.c7-editorial-read-btn:hover::after {
-    transform: translateX(4px);
+.header-carousel .hero-left > h1.display-5 span {
+    display: block;
+}
+
+/* Hero description */
+.header-carousel .hero-description {
+    font-size: 17px !important;
+    line-height: 1.75 !important;
+    max-width: 590px;
+    margin-bottom: 28px !important;
+}
+
+/* Small intro text */
+.header-carousel .hero-subtitle {
+    font-size: 11px !important;
+    letter-spacing: 3px !important;
+    margin-bottom: 20px !important;
+}
+
+/* Browse Inventory button */
+.header-carousel .hero-primary-btn {
+    font-size: 15px !important;
+    padding: 14px 27px !important;
+    border-radius: 14px;
+}
+
+/* Desktop navbar logo */
+@media (min-width: 993px) {
+    .nav-bar .navbar-logo {
+        display: inline-flex;
+        align-items: center;
+        flex-shrink: 0;
+    }
+
+    .nav-bar .navbar-logo img {
+        width: 155px !important;
+        height: auto !important;
+        max-height: 110px !important;
+        object-fit: contain;
+    }
+}
+
+/* Tablet */
+@media (max-width: 992px) {
+    .header-carousel .hero-left > h1.display-5 {
+        font-size: 46px !important;
+        letter-spacing: -1.8px !important;
+    }
+
+    .header-carousel .hero-description {
+        font-size: 16px !important;
+    }
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+    .header-carousel .hero-left > h1.display-5 {
+        font-size: clamp(34px, 7vw, 42px) !important;
+        line-height: 1.12 !important;
+        letter-spacing: -1.5px !important;
+    }
+
+    .header-carousel .hero-description {
+        font-size: 14px !important;
+    }
+
+    .header-carousel .hero-subtitle {
+        font-size: 10px !important;
+        letter-spacing: 2px !important;
+    }
+}
+
+/* =========================================================
+   C7 INVENTORY HEADING — FORCE ONE LINE
+   Overrides the legacy .display-5 span { display:block } rule.
+========================================================= */
+
+.categories .text-center > h1.display-5 {
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
+    justify-content: center !important;
+    align-items: baseline !important;
+    gap: .22em !important;
+    white-space: nowrap !important;
+    width: 100% !important;
+    max-width: none !important;
+    font-size: clamp(2.4rem, 4.2vw, 3.5rem) !important;
+    line-height: 1.08 !important;
+    letter-spacing: -0.045em !important;
+}
+
+.categories .text-center > h1.display-5 span {
+    display: inline !important;
+    flex: 0 0 auto !important;
+    white-space: nowrap !important;
+    margin: 0 !important;
+}
+
+@media (max-width: 480px) {
+    .categories .text-center > h1.display-5 {
+        font-size: clamp(1.85rem, 8vw, 2.35rem) !important;
+        gap: .16em !important;
+        letter-spacing: -0.04em !important;
+    }
+}
+
+
+/* ==========================================
+   C7 INVENTORY — LOGO GALLERY HEADING STYLE
+========================================== */
+
+.categories .c7-inventory-heading {
+    width: 100%;
+    max-width: 1100px;
+    margin: 0 auto 55px;
+    padding: 0 20px;
+    text-align: center;
+}
+
+/* Eyebrow */
+.categories .c7-inventory-eyebrow {
+    display: block;
+    margin-bottom: 15px;
+    color: #858b94;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    line-height: 1.5;
+}
+
+/* Main heading */
+.categories .c7-inventory-title {
+    display: flex;
+    justify-content: center;
+    align-items: baseline;
+    flex-wrap: nowrap;
+    gap: 12px;
+    margin: 0 0 17px !important;
+    color: #191c20;
+    font-size: clamp(34px, 3.8vw, 48px);
+    font-weight: 800;
+    line-height: 1.15;
+    letter-spacing: -2px;
+    white-space: nowrap;
+}
+
+/* Override old display-5 span rules */
+.categories .c7-inventory-title span {
+    display: inline !important;
+    margin: 0 !important;
+}
+
+.categories .c7-inventory-title-dark {
+    color: #191c20 !important;
+}
+
+.categories .c7-inventory-title-red {
+    color: #d10b2e !important;
+}
+
+/* Description */
+.categories .c7-inventory-description {
+    max-width: 850px;
+    margin: 0 auto;
+    color: #737b85;
+    font-size: 17px;
+    font-weight: 400;
+    line-height: 1.7;
+}
+
+/* Tablet */
+@media (max-width: 768px) {
+    .categories .c7-inventory-heading {
+        margin-bottom: 38px;
+    }
+
+    .categories .c7-inventory-title {
+        font-size: clamp(27px, 5.5vw, 38px);
+        gap: 8px;
+        letter-spacing: -1.3px;
+    }
+
+    .categories .c7-inventory-description {
+        font-size: 15px;
+    }
+}
+
+/* Mobile */
+@media (max-width: 480px) {
+    .categories .c7-inventory-eyebrow {
+        font-size: 10px;
+        letter-spacing: 1.8px;
+    }
+
+    .categories .c7-inventory-title {
+        font-size: clamp(22px, 6vw, 29px);
+        gap: 6px;
+        letter-spacing: -1px;
+    }
+
+    .categories .c7-inventory-description {
+        font-size: 13px;
+    }
+}
+
+
+/* Center incomplete rows in the brand gallery */
+
+.c7-brand-gallery__grid {
+    display: flex !important;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 16px;
+}
+
+.c7-brand-gallery__grid > .c7-brand-card {
+    flex: 0 0 calc((100% - 96px) / 7);
+    max-width: calc((100% - 96px) / 7);
+}
+
+/* Laptop: 5 cards per row */
+@media (max-width: 1200px) {
+    .c7-brand-gallery__grid > .c7-brand-card {
+        flex-basis: calc((100% - 64px) / 5);
+        max-width: calc((100% - 64px) / 5);
+    }
+}
+
+/* Tablet: 3 cards per row */
+@media (max-width: 768px) {
+    .c7-brand-gallery__grid {
+        gap: 12px;
+    }
+
+    .c7-brand-gallery__grid > .c7-brand-card {
+        flex-basis: calc((100% - 24px) / 3);
+        max-width: calc((100% - 24px) / 3);
+    }
+}
+
+/* Mobile: 2 cards per row */
+@media (max-width: 480px) {
+    .c7-brand-gallery__grid {
+        gap: 10px;
+    }
+
+    .c7-brand-gallery__grid > .c7-brand-card {
+        flex-basis: calc((100% - 10px) / 2);
+        max-width: calc((100% - 10px) / 2);
+    }
+}
+
+
+/* ==========================================
+   C7 INVENTORY — LOGO GALLERY HEADING STYLE
+========================================== */
+
+.categories .c7-inventory-heading {
+    width: 100%;
+    max-width: 1100px;
+    margin: 0 auto 55px;
+    padding: 0 20px;
+    text-align: center;
+}
+
+/* Eyebrow */
+.categories .c7-inventory-eyebrow {
+    display: block;
+    margin-bottom: 15px;
+    color: #858b94;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    line-height: 1.5;
+}
+
+/* Main heading */
+.categories .c7-inventory-title {
+    display: flex;
+    justify-content: center;
+    align-items: baseline;
+    flex-wrap: nowrap;
+    gap: 12px;
+    margin: 0 0 17px !important;
+    color: #191c20;
+    font-size: clamp(34px, 3.8vw, 48px);
+    font-weight: 800;
+    line-height: 1.15;
+    letter-spacing: -2px;
+    white-space: nowrap;
+}
+
+/* Override old display-5 span rules */
+.categories .c7-inventory-title span {
+    display: inline !important;
+    margin: 0 !important;
+}
+
+.categories .c7-inventory-title-dark {
+    color: #191c20 !important;
+}
+
+.categories .c7-inventory-title-red {
+    color: #d10b2e !important;
+}
+
+/* Description */
+.categories .c7-inventory-description {
+    max-width: 850px;
+    margin: 0 auto;
+    color: #737b85;
+    font-size: 17px;
+    font-weight: 400;
+    line-height: 1.7;
+}
+
+/* Tablet */
+@media (max-width: 768px) {
+    .categories .c7-inventory-heading {
+        margin-bottom: 38px;
+    }
+
+    .categories .c7-inventory-title {
+        font-size: clamp(27px, 5.5vw, 38px);
+        gap: 8px;
+        letter-spacing: -1.3px;
+    }
+
+    .categories .c7-inventory-description {
+        font-size: 15px;
+    }
+}
+
+/* Mobile */
+@media (max-width: 480px) {
+    .categories .c7-inventory-eyebrow {
+        font-size: 10px;
+        letter-spacing: 1.8px;
+    }
+
+    .categories .c7-inventory-title {
+        font-size: clamp(22px, 6vw, 29px);
+        gap: 6px;
+        letter-spacing: -1px;
+    }
+
+    .categories .c7-inventory-description {
+        font-size: 13px;
+    }
 }
