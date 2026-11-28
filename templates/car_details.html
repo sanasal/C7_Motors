@@ -517,11 +517,10 @@
                         type="button"
                         class="read-more-button"
                         id="readMoreButton"
-                        onclick="toggleReadMore(this)"
+                        onclick="toggleCarDescription(this)"
                         data-more-text="{% trans 'Read More' %}"
                         data-less-text="{% trans 'Read Less' %}"
                         aria-expanded="false"
-                        hidden
                     >
                         {% trans "Read More" %}
                         <i class="fas fa-arrow-down"></i>
@@ -1091,7 +1090,7 @@
        READ MORE / READ LESS
     ====================================== */
 
-    function toggleReadMore(button) {
+    function toggleCarDescription(button) {
 
         const description = document.getElementById('carDescription');
 
