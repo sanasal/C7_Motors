@@ -21,7 +21,6 @@ def switch_language(request, lang_code):
     return response
 
 class HomeView(ListView):
-
     model = Car
     template_name = 'home.html'
     context_object_name = 'cars'
@@ -30,13 +29,7 @@ class HomeView(ListView):
 
         car_type = self.request.GET.get('type')
 
-        cars = (
-            Car.objects
-            .filter(
-                selled=False,
-                not_available=False
-            )
-        )
+        cars = (Car.objects.filter(selled=False,not_available=False))
 
         if car_type:
             cars = cars.filter(type=car_type)
@@ -57,7 +50,7 @@ class HomeView(ListView):
                 'selled',
                 'not_available'
             )
-            .order_by('-id')[:3]
+            .order_by('-id')[:4]
         )
 
     def get_context_data(self, **kwargs):
@@ -71,26 +64,6 @@ class HomeView(ListView):
 
         # FIXED
         context['type_choices'] = Car.TYPE_CHOICES
-
-        context['models_years'] = (
-            Car.objects
-            .values_list(
-                'model_year',
-                flat=True
-            )
-            .distinct()
-            .order_by('model_year')
-        )
-
-        context['cars_brands'] = (
-            Car.objects
-            .values_list(
-                'brand_name',
-                flat=True
-            )
-            .distinct()
-            .order_by('brand_name')
-        )
 
         return context
 
@@ -153,7 +126,7 @@ class InventoryView(ListView):
 
         if year:
             cars = cars.filter(
-                model_year=year
+                model_year=int(year)
             )
 
         if body_style:
