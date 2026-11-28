@@ -50,7 +50,7 @@ class HomeView(ListView):
                 'selled',
                 'not_available'
             )
-            .order_by('-id')[:4]
+            .order_by('-id')[:3]
         )
 
     def get_context_data(self, **kwargs):
