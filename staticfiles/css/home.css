@@ -546,7 +546,7 @@ input[type="number"] {
 .c7-about-bg {
     position: absolute;
     inset: 0;
-    background: url('/static/img/about.png');
+    background: url('/static/img/about.webp');
     background-size: cover;
     background-position: center;
     opacity: .45;
