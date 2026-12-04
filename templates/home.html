@@ -34,7 +34,7 @@
 
 {% block content %}
 
-<script src="https://unpkg.com/htmx.org@1.9.12"></script>
+<script src="https://unpkg.com/htmx.org@1.9.12" defer></script>
 
 <!-- HERO SECTION -->
 
@@ -286,7 +286,7 @@
                     <div class="c7-card">
 
                         <div class="c7-image">
-                            <img src="{{ car.main_img.url }}" alt="">
+                            <img src="{{ car.main_img.url }}" alt="{{ car.brand_name }} {{ car.model }}" loading="lazy" decoding="async">
 
                             <div class="c7-badges">
                                 <span class="c7-badge-orange">
@@ -527,7 +527,7 @@
                 <div class="c7-editorial-image">
 
                     <img src="{{ article.image.url }}"
-                         alt="{% trans 'Article Image' %}"
+                         alt="{{ article.title }}"
                          loading="lazy"
                          decoding="async">
 

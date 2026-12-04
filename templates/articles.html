@@ -10,9 +10,6 @@
 name="description"
 content="{% trans 'Luxury car articles, UAE driving tips, maintenance guides and automotive insights from C7 Motors.' %}">
 
-<link rel="preconnect"
-href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-
 <style>
 
 /*** =========================
@@ -518,6 +515,20 @@ href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
 
 }
 
+@media (prefers-reduced-motion: reduce) {
+    .article-card,
+    .article-image img,
+    .read-more-btn,
+    .breadcrumb-box a {
+        transition: none !important;
+    }
+
+    .article-card:hover,
+    .article-card:hover .article-image img,
+    .read-more-btn:hover {
+        transform: none !important;
+    }
+}
 </style>
 
 {% endblock %}
@@ -593,7 +604,14 @@ href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
 
                     <img
                     src="{{ article.image.url }}"
-                    alt="{{ article.title }}">
+                    alt="{{ article.title }}"
+                    {% if forloop.first %}
+                        loading="eager"
+                        fetchpriority="high"
+                    {% else %}
+                        loading="lazy"
+                    {% endif %}
+                    decoding="async">
 
                     <div class="article-badge">
 

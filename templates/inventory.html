@@ -7,11 +7,10 @@
 <link rel="preconnect"
 href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 <link rel="stylesheet" href="{% static 'css/inventory.css' %}">
+<script defer src="https://unpkg.com/htmx.org@1.9.12"></script>
 {% endblock %}
 
 {% block content %}
-
-<script src="https://unpkg.com/htmx.org@1.9.12"></script>
 
 <!-- HERO -->
 
@@ -247,19 +246,11 @@ href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
 
                 <div class="mobile-filter-header">
 
-                    <h3>
-                        {% trans 'Filter Cars' %}
-                    </h3>
+                    <h3>{% trans 'Filter Cars' %}</h3>
 
-    <button
-        type="button"
-                        id="closeFilters"
-                    >
-
+                    <button type="button" aria-label="Close filters" id="closeFilters">
                         <i class="fa-solid fa-xmark"></i>
-
                     </button>
-
                 </div>
 
                 <!-- MOBILE FORM -->
@@ -447,7 +438,7 @@ document.body.addEventListener('htmx:afterSwap', function () {
 
 <!-- CARS -->
 
-<section class="inventory-cars" id="#carsContainer">
+<section class="inventory-cars" id="carsContainer">
 
     <div class="container">
 
@@ -461,7 +452,11 @@ document.body.addEventListener('htmx:afterSwap', function () {
 
                 <div class="car-image">
 
-                    <img src="{{ car.main_img.url }}" alt="">
+                    <img
+                        src="{{ car.main_img.url }}"
+                        alt="{{ car.brand_name }} {{ car.model }} {{ car.model_year }}"
+                        loading="lazy"
+                        decoding="async">
 
                     {% if car.selled %}
                     <div class="status-badge sold">
@@ -544,4 +539,5 @@ document.body.addEventListener('htmx:afterSwap', function () {
     </div>
 
 </section>
+<script defer src="https://unpkg.com/htmx.org@1.9.12"></script>
 {% endblock %}

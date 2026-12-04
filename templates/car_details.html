@@ -110,7 +110,9 @@
                                             src="{{ image.image.url }}"
                                             class="d-block w-100 car-gallery-image"
                                             alt="{{ car.brand_name }} {{ car.model }} {{ car.model_year }}"
+                                            decoding="async"
                                             {% if forloop.first %}
+                                                loading="eager"
                                                 fetchpriority="high"
                                             {% else %}
                                                 loading="lazy"
